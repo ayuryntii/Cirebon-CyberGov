@@ -1,0 +1,109 @@
+@extends('layouts.app')
+
+@section('title', 'Edit Dinas: ' . $department->name)
+@section('page_heading', 'Perbarui Informasi Dinas / OPD')
+@section('page_subheading', 'Mengubah data OPD: ' . $department->name)
+
+@section('content')
+<div class="max-w-3xl mx-auto">
+    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-100 dark:border-cyan-500/20 flex items-center justify-center text-lg font-bold">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Data: {{ $department->name }}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Perbarui profil dan kontak dinas</p>
+                </div>
+            </div>
+            <a href="{{ route('departments.show', $department) }}" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all font-mono-it">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+            </a>
+        </div>
+
+        <form action="{{ route('departments.update', $department) }}" method="POST" class="p-6 space-y-5">
+            @csrf
+            @method('PUT')
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Nama Lengkap Dinas / OPD <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" name="name" value="{{ old('name', $department->name) }}" required 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all">
+                    @error('name')
+                        <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Kode / Singkatan <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" name="code" value="{{ old('code', $department->code) }}" required 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all uppercase font-mono-it">
+                    @error('code')
+                        <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Kepala Dinas / PIC OPD
+                    </label>
+                    <input type="text" name="head_of_department" value="{{ old('head_of_department', $department->head_of_department) }}" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Nomor Telepon / WhatsApp
+                    </label>
+                    <input type="text" name="phone" value="{{ old('phone', $department->phone) }}" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all font-mono-it">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Email Resmi Dinas
+                    </label>
+                    <input type="email" name="email" value="{{ old('email', $department->email) }}" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all font-mono-it">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        Alamat Kantor
+                    </label>
+                    <input type="text" name="address" value="{{ old('address', $department->address) }}" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    Keterangan / Profil Singkat
+                </label>
+                <textarea name="description" rows="3"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-cyan-500 focus:outline-none transition-all">{{ old('description', $department->description) }}</textarea>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+                <a href="{{ route('departments.show', $department) }}" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition-all font-mono-it">
+                    Batal
+                </a>
+                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-600 text-white rounded-xl text-sm font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 font-mono-it">
+                    <i class="fa-solid fa-save"></i>
+                    <span>Perbarui Data Dinas</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
