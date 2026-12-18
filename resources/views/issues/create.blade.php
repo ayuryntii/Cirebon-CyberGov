@@ -6,15 +6,15 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     <div class="flex items-center justify-between">
-        <a href="{{ route('issues.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-cyan-400 flex items-center gap-2 transition-colors">
+        <a href="{{ route('issues.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Kembali ke Daftar Temuan</span>
         </a>
     </div>
 
-    <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-6">
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-6">
         <div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-it font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-cyan-400 border border-blue-200 dark:border-blue-900/50">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-it font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">
                 FORMULIR TEMUAN PATROLI
             </span>
             <h1 class="text-xl font-black text-slate-900 dark:text-white mt-2">
@@ -126,11 +126,11 @@
                 </div>
             </div>
 
-            <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-700">
                 <a href="{{ route('issues.index') }}" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400">
                     Batal
                 </a>
-                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-2 transition-all">
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>Terbitkan Tiket Temuan</span>
                 </button>

@@ -40,6 +40,7 @@ class ExcelDataImportSeeder extends Seeder
         }
 
         // 2. Seed Teams & Members
+        TeamMember::query()->delete();
         $teamMap = [];
         foreach ($data['teams'] as $teamName => $members) {
             $team = Team::updateOrCreate(
@@ -52,38 +53,33 @@ class ExcelDataImportSeeder extends Seeder
             $teamMap[$teamName] = $team->id;
 
             foreach ($members as $index => $memberName) {
-                TeamMember::updateOrCreate(
-                    [
-                        'team_id' => $team->id,
-                        'name' => $memberName,
-                    ],
-                    [
-                        'role' => $index === 0 ? 'Ketua Tim / PIC' : 'Anggota Tim'
-                    ]
-                );
+                TeamMember::create([
+                    'team_id' => $team->id,
+                    'name' => $memberName,
+                    'role' => $index === 0 ? 'Ketua Tim / PIC' : 'Anggota Tim'
+                ]);
             }
         }
 
-        // 3. Seed Schedules
+        // 3. Seed Schedules (Replace cleanly to prevent duplicate date_label rows)
+        PatrolSchedule::query()->delete();
         $scheduleMap = [];
         foreach ($data['schedules'] as $sched) {
-            $deptId = $deptMap[$sched['department_code']] ?? null;
+            $rawDeptCode = $sched['department_code'];
+            $mappedDeptCode = str_starts_with($rawDeptCode, 'SETDA') ? 'SETDA' : $rawDeptCode;
+            $deptId = $deptMap[$mappedDeptCode] ?? null;
             $teamId = $teamMap[$sched['pic_team']] ?? null;
 
             if ($deptId) {
-                $createdSched = PatrolSchedule::updateOrCreate(
-                    [
-                        'department_id' => $deptId,
-                        'date_label' => $sched['date_label'],
-                    ],
-                    [
-                        'team_id' => $teamId,
-                        'day_name' => $sched['day_name'] ?? 'Rabu',
-                        'status' => $sched['status'] ?? 'Terjadwal',
-                        'notes' => "Patroli Siber Rutin TTIS ke " . ($sched['department_code'])
-                    ]
-                );
-                $scheduleMap[$sched['department_code']] = $createdSched->id;
+                $createdSched = PatrolSchedule::create([
+                    'department_id' => $deptId,
+                    'date_label' => $sched['date_label'],
+                    'team_id' => $teamId,
+                    'day_name' => $sched['day_name'] ?? 'Rabu',
+                    'status' => $sched['status'] ?? 'Terjadwal',
+                    'notes' => "Patroli Siber Rutin TTIS ke " . $rawDeptCode
+                ]);
+                $scheduleMap[$mappedDeptCode] = $createdSched->id;
             }
         }
 

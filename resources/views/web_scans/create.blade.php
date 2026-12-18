@@ -8,15 +8,15 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     <div class="flex items-center justify-between">
-        <a href="{{ route('web_scans.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-cyan-400 flex items-center gap-2 transition-colors">
+        <a href="{{ route('web_scans.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Kembali ke Dashboard Penilaian Web</span>
         </a>
     </div>
 
-    <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-6">
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-6">
         <div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-it font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-cyan-400 border border-blue-200 dark:border-blue-900/50">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-it font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">
                 FORM AUDIT PENILAIAN KERENTANAN
             </span>
             <h1 class="text-xl font-black text-slate-900 dark:text-white mt-2">
@@ -80,7 +80,7 @@
                 </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
                 <label class="block text-xs font-bold text-slate-800 dark:text-white">
                     Skor Kepatuhan Keamanan Web (0 - 100%) <span class="text-rose-500">*</span>
                 </label>
@@ -102,32 +102,32 @@
                     Checklist Indikator Celah Hasil OWASP ZAP &amp; Nmap:
                 </label>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_rdp_open" value="1" {{ old('has_rdp_open') ? 'checked' : '' }} class="rounded text-rose-600 focus:ring-0">
                         <span class="text-rose-600 dark:text-rose-400 font-bold">Port 3389 (RDP Remote Desktop) Terbuka</span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_csp_header" value="1" {{ old('has_csp_header') ? 'checked' : '' }} class="rounded text-blue-600 focus:ring-0">
                         <span>Header Content Security Policy (CSP) Sudah Aktif</span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_clickjacking_protection" value="1" {{ old('has_clickjacking_protection') ? 'checked' : '' }} class="rounded text-blue-600 focus:ring-0">
                         <span>Header Anti-Clickjacking (X-Frame-Options) Aktif</span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_hsts" value="1" {{ old('has_hsts') ? 'checked' : '' }} class="rounded text-blue-600 focus:ring-0">
                         <span>Header HSTS (Strict-Transport-Security) Aktif</span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_httponly_cookie" value="1" {{ old('has_httponly_cookie') ? 'checked' : '' }} class="rounded text-blue-600 focus:ring-0">
                         <span>Cookie Dilindungi Flag HttpOnly</span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_samesite_cookie" value="1" {{ old('has_samesite_cookie') ? 'checked' : '' }} class="rounded text-blue-600 focus:ring-0">
                         <span>Cookie Dilindungi Atribut SameSite</span>
                     </label>
@@ -142,11 +142,11 @@
                           class="w-full p-2.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('notes') }}</textarea>
             </div>
 
-            <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-700">
                 <a href="{{ route('web_scans.index') }}" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400">
                     Batal
                 </a>
-                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-2 transition-all">
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-save"></i>
                     <span>Simpan &amp; Evaluasi Rumus IF</span>
                 </button>
