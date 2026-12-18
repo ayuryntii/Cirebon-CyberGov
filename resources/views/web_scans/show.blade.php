@@ -9,7 +9,7 @@
 
     <!-- Top Action Breadcrumb -->
     <div class="flex items-center justify-between">
-        <a href="{{ route('web_scans.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-cyan-400 flex items-center gap-2 transition-colors">
+        <a href="{{ route('web_scans.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Kembali ke Dashboard Penilaian Web</span>
         </a>
@@ -21,15 +21,15 @@
     </div>
 
     <!-- Target Overview Hero Card -->
-    <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-700">
             <div class="flex items-start gap-4">
                 <div class="w-16 h-16 rounded-2xl {{ $scan->security_score < 50 ? 'bg-rose-600 shadow-rose-500/30' : ($scan->security_score < 80 ? 'bg-amber-500 shadow-amber-500/30' : 'bg-emerald-600 shadow-emerald-500/30') }} text-white flex items-center justify-center text-3xl font-black shadow-lg flex-shrink-0">
                     <i class="fa-solid fa-shield-virus"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-cyan-950/60 text-blue-800 dark:text-cyan-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-cyan-500/30">
+                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-blue-700/60">
                             {{ $scan->department->code ?? 'OPD' }}
                         </span>
                         <span class="text-xs text-slate-400">&bull;</span>
@@ -48,7 +48,7 @@
                         </span>
                         <span>&bull;</span>
                         <span class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-network-wired text-cyan-500"></i>
+                            <i class="fa-solid fa-network-wired text-blue-600"></i>
                             <span>Status HTTP: <strong class="{{ str_contains($scan->http_status, '403') ? 'text-amber-500' : 'text-emerald-500' }}">{{ $scan->http_status }}</strong></span>
                         </span>
                         <span>&bull;</span>
@@ -61,7 +61,7 @@
             </div>
 
             <!-- Alert Summary Pill (No Percentages) -->
-            <div class="flex items-center gap-4 w-full lg:w-auto justify-between lg:justify-end pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-4 w-full lg:w-auto justify-between lg:justify-end pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-700">
                 <div class="text-right">
                     <span class="text-[11px] font-mono-it font-bold uppercase text-slate-400">Total Alert OWASP ZAP</span>
                     <div class="text-4xl font-mono-it font-black {{ $scan->high_alerts > 0 || $scan->has_rdp_open ? 'text-rose-600 dark:text-rose-400' : ($scan->medium_alerts >= 3 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400') }}">
@@ -71,7 +71,7 @@
                         <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 font-bold">🔴 {{ $scan->high_alerts }}</span>
                         <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-bold">🟠 {{ $scan->medium_alerts }}</span>
                         <span class="px-1.5 py-0.5 rounded bg-yellow-100 text-yellow-800 dark:bg-yellow-950/60 dark:text-yellow-300 font-bold">🟡 {{ $scan->low_alerts }}</span>
-                        <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-cyan-300 font-bold">🔵 {{ $scan->info_alerts }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 font-bold">🔵 {{ $scan->info_alerts }}</span>
                     </div>
                     <span class="inline-block mt-2 px-3 py-1 text-xs font-mono-it font-black rounded-full {{ $eval['status_badge'] }}">
                         Status: {{ $eval['risk_level'] }}
@@ -81,10 +81,10 @@
         </div>
 
         <!-- OWASP ZAP & Nmap Recommendation Card -->
-        <div class="p-5 rounded-xl {{ $scan->high_alerts > 0 || $scan->has_rdp_open ? 'bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200' : 'bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200' }} space-y-3">
+        <div class="p-5 rounded-xl {{ $scan->high_alerts > 0 || $scan->has_rdp_open ? 'bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200' : 'bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200' }} space-y-3">
             <div class="flex items-center justify-between">
                 <div class="font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation text-base {{ $scan->high_alerts > 0 || $scan->has_rdp_open ? 'text-rose-500 animate-pulse' : 'text-blue-500' }}"></i>
+                    <i class="fa-solid fa-circle-exclamation text-base {{ $scan->high_alerts > 0 || $scan->has_rdp_open ? 'text-rose-500' : 'text-blue-500' }}"></i>
                     <span>HASIL EVALUASI REKOMENDASI TTIS: {{ $eval['recom_category'] }}</span>
                 </div>
                 <span class="text-[10px] font-mono-it font-bold px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -107,8 +107,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Column 1: OWASP ZAP Alert Details (Screenshot 1 & 4) -->
-        <div class="lg:col-span-7 bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-sm">
                         <i class="fa-solid fa-spider"></i>
@@ -126,7 +126,7 @@
             <div class="space-y-3">
                 @if(!empty($scan->zap_findings))
                     @foreach($scan->zap_findings as $find)
-                    <div class="p-3.5 rounded-xl border {{ $find['risk'] === 'High' ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/50' : ($find['risk'] === 'Medium' ? 'bg-amber-50/40 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/40' : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800') }} space-y-1.5">
+                    <div class="p-3.5 rounded-xl border {{ $find['risk'] === 'High' ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/50' : ($find['risk'] === 'Medium' ? 'bg-amber-50/40 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/40' : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700') }} space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <i class="fa-solid fa-flag text-xs {{ $find['risk'] === 'High' ? 'text-rose-500' : ($find['risk'] === 'Medium' ? 'text-amber-500' : 'text-blue-500') }}"></i>
@@ -158,8 +158,8 @@
         </div>
 
         <!-- Column 2: Zenmap Nmap Port Scan (Screenshot 2, 3, 5) -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="lg:col-span-5 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
                         <i class="fa-solid fa-terminal"></i>
@@ -172,7 +172,7 @@
             </div>
 
             <!-- Terminal-style Port Output Table -->
-            <div class="bg-[#080c16] rounded-xl p-4 border border-slate-800 font-mono-it text-xs space-y-2">
+            <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 font-mono-it text-xs space-y-2">
                 <div class="text-slate-500 text-[11px] pb-1 border-b border-slate-800">
                     $ nmap -T4 -A -v {{ $scan->ip_address }}
                 </div>
@@ -203,12 +203,12 @@
             </div>
 
             <!-- Fast Hardening Snippet (How to Fix) -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
                 <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <i class="fa-solid fa-wrench text-blue-500"></i>
                     <span>Solusi Cepat Hardening Nginx / Apache:</span>
                 </div>
-                <pre class="bg-[#080c16] text-cyan-300 p-2.5 rounded-lg text-[10px] font-mono-it overflow-x-auto"># Tambahkan pada blok server Nginx:
+                <pre class="bg-slate-900 text-slate-100 p-2.5 rounded-lg text-[10px] font-mono-it overflow-x-auto"># Tambahkan pada blok server Nginx:
 add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline';";
 add_header X-Frame-Options "SAMEORIGIN" always;
 add_header X-Content-Type-Options "nosniff" always;

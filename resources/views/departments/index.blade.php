@@ -8,20 +8,20 @@
 <div class="space-y-6">
 
     <!-- Top Action & Search Bar -->
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 transition-colors">
         <!-- Search Form -->
         <form method="GET" action="{{ route('departments.index') }}" class="w-full md:w-96 flex items-center gap-2">
             <div class="relative w-full">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama dinas atau PIC..." 
-                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all bg-slate-50 dark:bg-[#090e1a] text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:bg-white dark:focus:bg-[#090e1a] font-mono-it">
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 font-mono-it">
             </div>
             @if($search)
                 <a href="{{ route('departments.index') }}" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </a>
             @endif
-            <button type="submit" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white rounded-xl text-sm font-semibold shadow-sm transition-all font-mono-it">
+            <button type="submit" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-sm font-semibold shadow-sm transition-all font-mono-it">
                 Cari
             </button>
         </form>
@@ -32,7 +32,7 @@
                 Total: <strong>{{ $departments->total() }}</strong> Dinas & OPD
             </span>
 
-            <a href="{{ route('departments.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 transition-all">
+            <a href="{{ route('departments.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all">
                 <i class="fa-solid fa-plus-circle"></i>
                 <span>Tambah Dinas</span>
             </a>
@@ -51,11 +51,11 @@
                         : ($avgScore > 0 ? 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60' : 'text-slate-500 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'));
                 $progressBarColor = $avgScore >= 80 ? 'bg-emerald-500' : ($avgScore >= 60 ? 'bg-amber-500' : ($avgScore > 0 ? 'bg-rose-500' : 'bg-slate-300'));
             @endphp
-            <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group">
                 <!-- Card Header -->
                 <div class="p-6">
                     <div class="flex items-start justify-between gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-100 dark:border-cyan-500/20 flex items-center justify-center text-xl font-bold flex-shrink-0 group-hover:bg-blue-600 dark:group-hover:bg-cyan-600 group-hover:text-white transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-700/40 flex items-center justify-center text-xl font-bold flex-shrink-0 group-hover:bg-blue-600 dark:group-hover:bg-blue-700 group-hover:text-white transition-all">
                             <i class="fa-solid fa-building-columns"></i>
                         </div>
                         <div class="text-right">
@@ -69,8 +69,8 @@
                     </div>
 
                     <div class="mt-4">
-                        <span class="text-xs font-mono-it font-bold text-blue-600 dark:text-cyan-400 tracking-wider uppercase">{{ $dept->code }}</span>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                        <span class="text-xs font-mono-it font-bold text-blue-600 dark:text-blue-400 tracking-wider uppercase">{{ $dept->code }}</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {{ $dept->name }}
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
@@ -79,7 +79,7 @@
                     </div>
 
                     <!-- Compliance Progress Bar -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700">
                         <div class="flex items-center justify-between text-xs mb-1">
                             <span class="text-slate-500 dark:text-slate-400 font-medium">Tingkat Kepatuhan</span>
                             <span class="font-bold font-mono-it text-slate-800 dark:text-slate-200">{{ $avgScore }}%</span>
@@ -126,14 +126,14 @@
                 </div>
 
                 <!-- Card Actions -->
-                <div class="px-6 py-3.5 bg-slate-50 dark:bg-[#090e1a]/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <a href="{{ route('departments.show', $dept) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-800 dark:hover:text-cyan-300 font-mono-it">
+                <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                    <a href="{{ route('departments.show', $dept) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-mono-it">
                         <span>Lihat Audit ({{ $dept->checklists_count }})</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
 
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('departments.edit', $dept) }}" class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all text-xs" title="Edit Dinas">
+                        <a href="{{ route('departments.edit', $dept) }}" class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-white dark:hover:bg-slate-800 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all text-xs" title="Edit Dinas">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
 
@@ -148,8 +148,8 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-full bg-white dark:bg-[#0e1626] rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-800 transition-colors">
-                <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-2xl mx-auto mb-3 border border-blue-100 dark:border-cyan-500/20">
+            <div class="col-span-full bg-white dark:bg-slate-800 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-700 transition-colors">
+                <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl mx-auto mb-3 border border-blue-100 dark:border-blue-700/40">
                     <i class="fa-solid fa-building-circle-xmark"></i>
                 </div>
                 <h4 class="text-base font-bold text-slate-900 dark:text-white">Tidak ada data dinas ditemukan</h4>

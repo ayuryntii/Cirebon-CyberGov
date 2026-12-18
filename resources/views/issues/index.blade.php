@@ -6,7 +6,7 @@
 <div class="space-y-6">
 
     <!-- Header Section -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors">
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-mono-it font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50">
@@ -18,17 +18,17 @@
                 <span>Manajemen Masalah & Pelacakan Perbaikan</span>
             </h1>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Alur kerja tertutup <span class="font-semibold text-blue-600 dark:text-cyan-400">Penemuan &rarr; Penugasan &rarr; Perbaikan &rarr; Verifikasi</span> sesuai standar penanganan insiden TTIS Diskominfo Kabupaten Cirebon.
+                Alur kerja tertutup <span class="font-semibold text-blue-600 dark:text-blue-400">Penemuan &rarr; Penugasan &rarr; Perbaikan &rarr; Verifikasi</span> sesuai standar penanganan insiden TTIS Diskominfo Kabupaten Cirebon.
             </p>
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('issues.create') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-2 transition-all">
+            <a href="{{ route('issues.create') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-plus"></i>
                 <span>Catat Temuan Baru</span>
             </a>
             <a href="{{ route('risk_map.index') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2 transition-all">
-                <i class="fa-solid fa-map-location-dot text-blue-600 dark:text-cyan-400"></i>
+                <i class="fa-solid fa-map-location-dot text-blue-600 dark:text-blue-400"></i>
                 <span>Peta Risiko</span>
             </a>
         </div>
@@ -37,27 +37,27 @@
     <!-- Quick Statistics KPI Cards -->
     <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
         <!-- Total Masalah -->
-        <a href="{{ route('issues.index') }}" class="bg-white dark:bg-[#0b101c] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm hover:border-blue-500 transition-all">
+        <a href="{{ route('issues.index') }}" class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200/90 dark:border-slate-700 shadow-sm hover:border-blue-500 transition-all">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Total Temuan</span>
-                <i class="fa-solid fa-folder-open text-blue-600 dark:text-cyan-400"></i>
+                <i class="fa-solid fa-folder-open text-blue-600 dark:text-blue-400"></i>
             </div>
             <div class="text-2xl font-black text-slate-900 dark:text-white font-mono-it">{{ $totalIssues }}</div>
             <div class="text-[11px] text-slate-400 mt-1">Seluruh temuan terdata</div>
         </a>
 
         <!-- Kritis -->
-        <a href="{{ route('issues.index', ['severity' => 'Kritis']) }}" class="bg-white dark:bg-[#0b101c] p-4 rounded-xl border border-rose-200 dark:border-rose-900/50 shadow-sm hover:ring-2 hover:ring-rose-500/30 transition-all">
+        <a href="{{ route('issues.index', ['severity' => 'Kritis']) }}" class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-rose-200 dark:border-rose-900/50 shadow-sm hover:ring-2 hover:ring-rose-500/30 transition-all">
             <div class="flex items-center justify-between text-rose-600 dark:text-rose-400 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Kritis Aktif</span>
-                <i class="fa-solid fa-fire text-rose-500 animate-pulse"></i>
+                <i class="fa-solid fa-fire text-rose-500"></i>
             </div>
             <div class="text-2xl font-black text-rose-600 dark:text-rose-400 font-mono-it">{{ $criticalCount }}</div>
             <div class="text-[11px] text-rose-500/80 mt-1">Perlu mitigasi segera</div>
         </a>
 
         <!-- Overdue SLA -->
-        <a href="{{ route('issues.index', ['overdue' => '1']) }}" class="bg-white dark:bg-[#0b101c] p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 shadow-sm hover:ring-2 hover:ring-amber-500/30 transition-all">
+        <a href="{{ route('issues.index', ['overdue' => '1']) }}" class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 shadow-sm hover:ring-2 hover:ring-amber-500/30 transition-all">
             <div class="flex items-center justify-between text-amber-600 dark:text-amber-400 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Overdue SLA</span>
                 <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
@@ -67,7 +67,7 @@
         </a>
 
         <!-- Need Action (Baru & Diproses) -->
-        <a href="{{ route('issues.index', ['status' => 'Baru']) }}" class="bg-white dark:bg-[#0b101c] p-4 rounded-xl border border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:ring-2 hover:ring-indigo-500/30 transition-all">
+        <a href="{{ route('issues.index', ['status' => 'Baru']) }}" class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-indigo-200 dark:border-indigo-900/50 shadow-sm hover:ring-2 hover:ring-indigo-500/30 transition-all">
             <div class="flex items-center justify-between text-indigo-600 dark:text-indigo-400 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Need Action</span>
                 <i class="fa-solid fa-bolt text-indigo-500"></i>
@@ -77,7 +77,7 @@
         </a>
 
         <!-- Terverifikasi -->
-        <a href="{{ route('issues.index', ['status' => 'Terverifikasi']) }}" class="bg-white dark:bg-[#0b101c] p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 shadow-sm hover:ring-2 hover:ring-emerald-500/30 transition-all col-span-2 md:col-span-1">
+        <a href="{{ route('issues.index', ['status' => 'Terverifikasi']) }}" class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 shadow-sm hover:ring-2 hover:ring-emerald-500/30 transition-all col-span-2 md:col-span-1">
             <div class="flex items-center justify-between text-emerald-600 dark:text-emerald-400 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Terverifikasi</span>
                 <i class="fa-solid fa-circle-check text-emerald-500"></i>
@@ -88,7 +88,7 @@
     </div>
 
     <!-- Filter & Search Toolbar -->
-    <div class="bg-white dark:bg-[#0b101c] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors">
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors">
         <form action="{{ route('issues.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-3">
             <!-- Search Keyword -->
             <div class="md:col-span-2 relative">
@@ -132,11 +132,11 @@
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white dark:bg-[#0b101c] rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm overflow-hidden transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm overflow-hidden transition-colors">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                    <tr class="bg-slate-50/90 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider font-mono-it">
+                    <tr class="bg-slate-50/90 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider font-mono-it">
                         <th class="py-3.5 px-4 w-12 text-center">#</th>
                         <th class="py-3.5 px-4">Kode Tiket</th>
                         <th class="py-3.5 px-4">Instansi & Perangkat</th>
@@ -147,14 +147,14 @@
                         <th class="py-3.5 px-4 text-center w-24">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/70 text-slate-700 dark:text-slate-300">
                     @forelse($issues as $index => $issue)
                     <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/40 transition-colors">
                         <td class="py-3.5 px-4 text-center font-mono-it text-slate-400">
                             {{ $issues->firstItem() + $index }}
                         </td>
                         <td class="py-3.5 px-4 font-mono-it font-bold whitespace-nowrap">
-                            <a href="{{ route('issues.show', $issue->id) }}" class="text-blue-600 hover:text-blue-700 dark:text-cyan-400 dark:hover:underline">
+                            <a href="{{ route('issues.show', $issue->id) }}" class="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:underline">
                                 {{ $issue->issue_code }}
                             </a>
                         </td>
@@ -227,7 +227,7 @@
                             @endif
                         </td>
                         <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                            <a href="{{ route('issues.show', $issue->id) }}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:text-cyan-400 dark:hover:bg-cyan-600 dark:hover:text-white transition-all inline-flex items-center gap-1.5">
+                            <a href="{{ route('issues.show', $issue->id) }}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-blue-700 dark:hover:text-white transition-all inline-flex items-center gap-1.5">
                                 <span>Detail</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
@@ -246,7 +246,7 @@
         </div>
 
         @if($issues->hasPages())
-        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="p-4 border-t border-slate-200 dark:border-slate-700">
             {{ $issues->links() }}
         </div>
         @endif
