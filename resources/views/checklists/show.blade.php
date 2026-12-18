@@ -8,15 +8,15 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     <!-- Top Summary Card -->
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm p-6 transition-colors">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div class="flex items-start gap-4">
-                <div class="w-16 h-16 rounded-2xl {{ $checklist->compliance_score >= 80 ? 'bg-emerald-600' : ($checklist->compliance_score >= 60 ? 'bg-amber-500' : 'bg-rose-600') }} text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-blue-500/10 flex-shrink-0">
+                <div class="w-16 h-16 rounded-2xl {{ $checklist->compliance_score >= 80 ? 'bg-emerald-600' : ($checklist->compliance_score >= 60 ? 'bg-amber-500' : 'bg-rose-600') }} text-white flex items-center justify-center text-3xl font-extrabold shadow-xs flex-shrink-0">
                     <i class="fa-solid {{ $checklist->device_type === 'Laptop' ? 'fa-laptop' : 'fa-desktop' }}"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-cyan-950/60 text-blue-800 dark:text-cyan-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-cyan-500/30">{{ $checklist->department->code ?? '-' }}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-blue-700/60">{{ $checklist->department->code ?? '-' }}</span>
                         <span class="text-xs text-slate-400">•</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ $checklist->department->name ?? '-' }}</span>
                     </div>
@@ -31,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end pt-4 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end pt-4 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-700">
                 <div class="text-right">
                     <span class="text-[11px] font-mono-it font-bold uppercase text-slate-500 dark:text-slate-400">Skor Kepatuhan</span>
                     <div class="text-3xl font-mono-it font-black {{ $checklist->compliance_score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : ($checklist->compliance_score >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400') }}">
@@ -40,7 +40,7 @@
                     @php
                         $badge = match($checklist->risk_level) {
                             'Aman' => 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
-                            'Sedang' => 'bg-sky-50 dark:bg-cyan-950/40 text-sky-700 dark:text-cyan-300 border-sky-200 dark:border-cyan-800/60',
+                            'Sedang' => 'bg-sky-50 dark:bg-blue-950/40 text-sky-700 dark:text-blue-300 border-sky-200 dark:border-blue-800/60',
                             'Rentan' => 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60',
                             'Kritis' => 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',
                             default => 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -55,7 +55,7 @@
     </div>
 
     <!-- 11 Security Parameters Detailed Status -->
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm p-6 transition-colors">
         <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Evaluasi 11 Parameter Patroli Cyber TTIS</h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Rincian pemenuhan standar keamanan informasi pada perangkat ini</p>
 
@@ -167,7 +167,7 @@
         </div>
 
         @if($checklist->notes)
-            <div class="mt-6 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090e1a] text-xs text-slate-700 dark:text-slate-300">
+            <div class="mt-6 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-300">
                 <span class="font-bold text-slate-900 dark:text-white block mb-1">Catatan Tambahan Auditor:</span>
                 <p>{{ $checklist->notes }}</p>
             </div>
@@ -186,7 +186,7 @@
                 <i class="fa-solid fa-triangle-exclamation"></i> Terbitkan Tiket Temuan
             </a>
             @endif
-            <a href="{{ route('checklists.edit', $checklist) }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-600 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 font-mono-it">
+            <a href="{{ route('checklists.edit', $checklist) }}" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 font-mono-it">
                 <i class="fa-solid fa-pen-to-square"></i> Edit Data
             </a>
             <form method="POST" action="{{ route('checklists.destroy', $checklist) }}" onsubmit="return confirm('Hapus data audit ini?');">

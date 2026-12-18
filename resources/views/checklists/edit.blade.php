@@ -7,10 +7,10 @@
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
 
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
-        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm overflow-hidden transition-colors">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-100 dark:border-cyan-500/20 flex items-center justify-center text-lg font-bold">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-700/40 flex items-center justify-center text-lg font-bold">
                     <i class="fa-solid fa-pen-to-square"></i>
                 </div>
                 <div>
@@ -29,7 +29,7 @@
 
             <!-- Section 1: OPD & Identitas Pegawai -->
             <div class="space-y-4">
-                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2">
+                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
                     <i class="fa-solid fa-user-gear"></i>
                     <span>Bagian 1: Identitas Dinas & Pegawai</span>
                 </h4>
@@ -39,7 +39,7 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Pilih Dinas / OPD Sasaran <span class="text-rose-500">*</span>
                         </label>
-                        <select name="department_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none bg-slate-50 dark:bg-[#090e1a] text-slate-900 dark:text-white focus:bg-white dark:focus:bg-[#090e1a] font-mono-it">
+                        <select name="department_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
                             @foreach($departments as $dept)
                                 <option value="{{ $dept->id }}" {{ old('department_id', $checklist->department_id) == $dept->id ? 'selected' : '' }}>
                                     {{ $dept->code }} - {{ $dept->name }}
@@ -53,7 +53,7 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Jadwal Patroli Terkait
                         </label>
-                        <select name="patrol_schedule_id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none bg-slate-50 dark:bg-[#090e1a] text-slate-900 dark:text-white focus:bg-white dark:focus:bg-[#090e1a] font-mono-it">
+                        <select name="patrol_schedule_id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
                             <option value="">-- Tanpa Jadwal Khusus --</option>
                             @foreach($schedules as $sched)
                                 <option value="{{ $sched->id }}" {{ old('patrol_schedule_id', $checklist->patrol_schedule_id) == $sched->id ? 'selected' : '' }}>
@@ -68,7 +68,7 @@
                             Nama Pegawai / Pemegang Perangkat <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" name="employee_name" value="{{ old('employee_name', $checklist->employee_name) }}" required 
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none transition-all">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none transition-all">
                         @error('employee_name') <p class="text-rose-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
@@ -77,14 +77,14 @@
                             Bidang / Seksi / Sub Bagian
                         </label>
                         <input type="text" name="field_unit" value="{{ old('field_unit', $checklist->field_unit) }}" 
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none transition-all">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none transition-all">
                     </div>
                 </div>
             </div>
 
             <!-- Section 2: Info Perangkat -->
-            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2">
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
                     <i class="fa-solid fa-desktop"></i>
                     <span>Bagian 2: Spesifikasi Perangkat</span>
                 </h4>
@@ -94,7 +94,7 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Tipe Perangkat <span class="text-rose-500">*</span>
                         </label>
-                        <select name="device_type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none">
+                        <select name="device_type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                             <option value="PC" {{ old('device_type', $checklist->device_type) == 'PC' ? 'selected' : '' }}>PC (Desktop)</option>
                             <option value="Laptop" {{ old('device_type', $checklist->device_type) == 'Laptop' ? 'selected' : '' }}>Laptop</option>
                             <option value="Server" {{ old('device_type', $checklist->device_type) == 'Server' ? 'selected' : '' }}>Server</option>
@@ -106,7 +106,7 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Status Kepemilikan <span class="text-rose-500">*</span>
                         </label>
-                        <select name="device_ownership" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none">
+                        <select name="device_ownership" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                             <option value="Kantor" {{ old('device_ownership', $checklist->device_ownership) == 'Kantor' ? 'selected' : '' }}>Aset Kantor / Dinas</option>
                             <option value="Pribadi" {{ old('device_ownership', $checklist->device_ownership) == 'Pribadi' ? 'selected' : '' }}>Milik Pribadi (BYOD)</option>
                         </select>
@@ -117,15 +117,15 @@
                             Sistem Operasi <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" name="os_name" value="{{ old('os_name', $checklist->os_name) }}" required 
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none font-mono-it">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
                     </div>
                 </div>
             </div>
 
             <!-- Section 3: 11 Parameter Checklist -->
-            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <div class="flex items-center justify-between">
-                    <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2">
+                    <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
                         <i class="fa-solid fa-shield-halved"></i>
                         <span>Bagian 3: 11 Parameter Patroli Cyber TTIS (Checklist)</span>
                     </h4>
@@ -133,99 +133,99 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="has_login_password" value="1" {{ old('has_login_password', $checklist->has_login_password) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">1. Password Login Perangkat</span>
                             <span class="text-slate-500 dark:text-slate-400">Perangkat terkunci password/PIN saat menyala atau standby.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="is_os_original" value="1" {{ old('is_os_original', $checklist->is_os_original) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">2. OS Original / Berlisensi</span>
                             <span class="text-slate-500 dark:text-slate-400">Sistem operasi original dan bukan hasil crack/bajakan KMS.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="is_os_updated" value="1" {{ old('is_os_updated', $checklist->is_os_updated) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">3. OS Terupdate (Security Patch)</span>
                             <span class="text-slate-500 dark:text-slate-400">Update keamanan terbaru telah terpasang dengan baik.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="is_time_synced" value="1" {{ old('is_time_synced', $checklist->is_time_synced) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">4. Sinkronisasi Waktu (NTP)</span>
                             <span class="text-slate-500 dark:text-slate-400">Jam dan zona waktu perangkat sesuai dengan standar waktu resmi.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="has_antivirus" value="1" {{ old('has_antivirus', $checklist->has_antivirus) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">5. Terinstall Antivirus Aktif</span>
                             <span class="text-slate-500 dark:text-slate-400">Terdapat proteksi antivirus / Windows Defender aktif.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="is_antivirus_updated" value="1" {{ old('is_antivirus_updated', $checklist->is_antivirus_updated) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">6. Definisi Antivirus Terupdate</span>
                             <span class="text-slate-500 dark:text-slate-400">Signature virus dan database perlindungan dalam keadaan terkini.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="no_password_on_desk" value="1" {{ old('no_password_on_desk', $checklist->no_password_on_desk) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">7. Tidak Menaruh Password di Meja</span>
                             <span class="text-slate-500 dark:text-slate-400">Bebas dari sticky note/kertas password di meja, monitor, atau keyboard.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="desk_clean_of_secret_docs" value="1" {{ old('desk_clean_of_secret_docs', $checklist->desk_clean_of_secret_docs) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">8. Meja Bersih Dokumen Rahasia</span>
                             <span class="text-slate-500 dark:text-slate-400">Dokumen penting/rahasia dinas tersimpan aman di lemari terkunci.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="has_cctv" value="1" {{ old('has_cctv', $checklist->has_cctv) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">9. Terdapat CCTV di Ruangan</span>
                             <span class="text-slate-500 dark:text-slate-400">Pengawasan kamera keamanan fisik di area ruangan dinas.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
                         <input type="checkbox" name="has_apar" value="1" {{ old('has_apar', $checklist->has_apar) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">10. Terdapat APAR Siap Pakai</span>
                             <span class="text-slate-500 dark:text-slate-400">Alat Pemadam Api Ringan terjangkau dalam kondisi aktif.</span>
                         </div>
                     </label>
 
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090e1a]/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all md:col-span-2">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all md:col-span-2">
                         <input type="checkbox" name="has_door_access" value="1" {{ old('has_door_access', $checklist->has_door_access) ? 'checked' : '' }}
-                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-cyan-500 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-cyan-500">
+                            class="mt-0.5 w-4 h-4 text-blue-600 dark:text-blue-600 rounded border-slate-300 dark:border-slate-700 focus:ring-blue-500 dark:focus:ring-blue-500">
                         <div>
                             <span class="font-bold text-slate-800 dark:text-slate-200 block text-sm">11. Akses Pintu Terkontrol</span>
                             <span class="text-slate-500 dark:text-slate-400">Pintu ruangan memiliki kunci/akses kontrol untuk mencegah orang asing sembarangan masuk.</span>
@@ -235,22 +235,22 @@
             </div>
 
             <!-- Section 4: Catatan Temuan Khusus -->
-            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2">
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <h4 class="text-xs font-bold font-mono-it uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
                     <i class="fa-solid fa-comment-medical"></i>
                     <span>Bagian 4: Catatan & Temuan Kerentanan Khusus</span>
                 </h4>
 
                 <div>
-                    <textarea name="notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#090e1a] text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-cyan-500 focus:outline-none">{{ old('notes', $checklist->notes) }}</textarea>
+                    <textarea name="notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">{{ old('notes', $checklist->notes) }}</textarea>
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-end gap-3">
                 <a href="{{ route('checklists.show', $checklist) }}" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition-all font-mono-it">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-blue-600 dark:to-cyan-600 text-white rounded-xl text-sm font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 font-mono-it">
+                <button type="submit" class="px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-sm font-bold shadow-xs transition-all flex items-center gap-2 font-mono-it">
                     <i class="fa-solid fa-save"></i>
                     <span>Simpan Perubahan Audit</span>
                 </button>

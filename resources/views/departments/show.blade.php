@@ -8,15 +8,15 @@
 <div class="space-y-6">
 
     <!-- Department Header Info Card -->
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm p-6 transition-colors">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div class="flex items-start gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-blue-600 dark:bg-cyan-600 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-blue-500/20 dark:shadow-cyan-500/20 flex-shrink-0">
+                <div class="w-16 h-16 rounded-2xl bg-blue-700 text-white flex items-center justify-center text-3xl font-extrabold shadow-xs flex-shrink-0">
                     <i class="fa-solid fa-building-columns"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-cyan-950/60 text-blue-800 dark:text-cyan-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-cyan-500/30">{{ $department->code }}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 text-xs font-mono-it font-bold uppercase border border-blue-200 dark:border-blue-700/60">{{ $department->code }}</span>
                         <span class="text-xs text-slate-400">•</span>
                         <span class="text-xs text-slate-500 dark:text-slate-400 font-mono-it">Terdaftar sejak {{ $department->created_at->format('d M Y') }}</span>
                     </div>
@@ -43,8 +43,8 @@
             </div>
 
             <!-- Score Summary Widget -->
-            <div class="flex flex-wrap items-center gap-4 w-full lg:w-auto pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
-                <div class="bg-slate-50 dark:bg-[#090e1a] border border-slate-200 dark:border-slate-800 rounded-xl p-4 text-center min-w-[130px]">
+            <div class="flex flex-wrap items-center gap-4 w-full lg:w-auto pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-700">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center min-w-[130px]">
                     <span class="text-[11px] font-mono-it font-bold uppercase text-slate-500 dark:text-slate-400">Skor Kepatuhan</span>
                     <div class="text-2xl font-mono-it font-extrabold {{ $avgScore >= 80 ? 'text-emerald-600 dark:text-emerald-400' : ($avgScore >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400') }} mt-0.5">
                         {{ $avgScore }}%
@@ -52,7 +52,7 @@
                     <span class="text-[10px] text-slate-400 dark:text-slate-500">Rata-rata 11 poin</span>
                 </div>
 
-                <div class="bg-slate-50 dark:bg-[#090e1a] border border-slate-200 dark:border-slate-800 rounded-xl p-4 text-center min-w-[130px]">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center min-w-[130px]">
                     <span class="text-[11px] font-mono-it font-bold uppercase text-slate-500 dark:text-slate-400">Perangkat Diaudit</span>
                     <div class="text-2xl font-mono-it font-extrabold text-slate-900 dark:text-white mt-0.5">
                         {{ $totalDevices }}
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    <a href="{{ route('checklists.create', ['department_id' => $department->id]) }}" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 transition-all font-mono-it">
+                    <a href="{{ route('checklists.create', ['department_id' => $department->id]) }}" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all font-mono-it">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span>Input Audit Pegawai</span>
                     </a>
@@ -74,7 +74,7 @@
         </div>
 
         <!-- Risk Distribution Pill Strip -->
-        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-3 flex items-center justify-between">
                 <div>
                     <span class="text-emerald-800 dark:text-emerald-300 font-semibold block">Aman (≥85%)</span>
@@ -83,12 +83,12 @@
                 <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
             </div>
 
-            <div class="bg-sky-50/70 dark:bg-cyan-950/30 border border-sky-200/80 dark:border-cyan-800/50 rounded-xl p-3 flex items-center justify-between">
+            <div class="bg-sky-50/70 dark:bg-blue-950/30 border border-sky-200/80 dark:border-blue-800/50 rounded-xl p-3 flex items-center justify-between">
                 <div>
-                    <span class="text-sky-800 dark:text-cyan-300 font-semibold block">Sedang (65-84%)</span>
-                    <span class="text-lg font-mono-it font-black text-sky-700 dark:text-cyan-400">{{ $mediumCount }}</span>
+                    <span class="text-sky-800 dark:text-blue-300 font-semibold block">Sedang (65-84%)</span>
+                    <span class="text-lg font-mono-it font-black text-sky-700 dark:text-blue-400">{{ $mediumCount }}</span>
                 </div>
-                <i class="fa-solid fa-shield text-sky-500 dark:text-cyan-400 text-xl"></i>
+                <i class="fa-solid fa-shield text-sky-500 dark:text-blue-400 text-xl"></i>
             </div>
 
             <div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-xl p-3 flex items-center justify-between">
@@ -111,7 +111,7 @@
 
     <!-- Security Issues Table for this Department -->
     @if($department->securityIssues->count() > 0)
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm p-6 transition-colors">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
             <div>
                 <div class="flex items-center gap-2">
@@ -126,7 +126,7 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">Status penanganan masalah oleh kontak IT {{ $department->name }}</p>
             </div>
 
-            <a href="{{ route('issues.create', ['department_id' => $department->id]) }}" class="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all inline-flex items-center gap-1.5 font-mono-it">
+            <a href="{{ route('issues.create', ['department_id' => $department->id]) }}" class="px-3.5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all inline-flex items-center gap-1.5 font-mono-it">
                 <i class="fa-solid fa-plus-circle"></i> Tambah Temuan
             </a>
         </div>
@@ -134,7 +134,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="bg-slate-50 dark:bg-[#090e1a] text-slate-600 dark:text-slate-300 uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-800 font-mono-it text-[11px]">
+                    <tr class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-700 font-mono-it text-[11px]">
                         <th class="py-3 px-3">Kode Tiket</th>
                         <th class="py-3 px-3">Kategori</th>
                         <th class="py-3 px-3">Judul Masalah</th>
@@ -144,10 +144,10 @@
                         <th class="py-3 px-3 text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/70 text-slate-700 dark:text-slate-300">
                     @foreach($department->securityIssues as $iss)
                     <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                        <td class="py-3 px-3 font-mono-it font-bold text-blue-600 dark:text-cyan-400">
+                        <td class="py-3 px-3 font-mono-it font-bold text-blue-600 dark:text-blue-400">
                             <a href="{{ route('issues.show', $iss->id) }}">{{ $iss->issue_code }}</a>
                         </td>
                         <td class="py-3 px-3">
@@ -173,7 +173,7 @@
                             {{ $iss->sla_text }}
                         </td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">
-                            <a href="{{ route('issues.show', $iss->id) }}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:text-cyan-400 transition-colors">
+                            <a href="{{ route('issues.show', $iss->id) }}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:text-blue-400 transition-colors">
                                 Detail
                             </a>
                         </td>
@@ -186,7 +186,7 @@
     @endif
 
     <!-- Audited Devices Table -->
-    <div class="bg-white dark:bg-[#0e1626] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 transition-colors">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm p-6 transition-colors">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
             <div>
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">Daftar Pemeriksaan Perangkat Pegawai</h3>
@@ -209,7 +209,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="bg-slate-50 dark:bg-[#090e1a] text-slate-600 dark:text-slate-300 uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-800 font-mono-it text-[11px]">
+                    <tr class="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-700 font-mono-it text-[11px]">
                         <th class="py-3 px-3">No</th>
                         <th class="py-3 px-3">Nama Pegawai</th>
                         <th class="py-3 px-3">Bidang / Unit</th>
@@ -221,7 +221,7 @@
                         <th class="py-3 px-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/70/80">
                     @forelse($checklists as $index => $chk)
                         <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-3 text-slate-400 dark:text-slate-500 font-mono-it">
@@ -235,7 +235,7 @@
                             </td>
                             <td class="py-3 px-3">
                                 <span class="inline-flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
-                                    <i class="fa-solid {{ $chk->device_type === 'Laptop' ? 'fa-laptop text-blue-500 dark:text-cyan-400' : 'fa-desktop text-indigo-500 dark:text-indigo-400' }}"></i>
+                                    <i class="fa-solid {{ $chk->device_type === 'Laptop' ? 'fa-laptop text-blue-500 dark:text-blue-400' : 'fa-desktop text-indigo-500 dark:text-indigo-400' }}"></i>
                                     {{ $chk->device_type }}
                                 </span>
                             </td>
@@ -243,7 +243,7 @@
                                 {{ $chk->os_name }}
                             </td>
                             <td class="py-3 px-3">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono-it {{ $chk->device_ownership === 'Kantor' ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-cyan-500/30' : 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30' }}">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono-it {{ $chk->device_ownership === 'Kantor' ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-700/60' : 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30' }}">
                                     {{ $chk->device_ownership }}
                                 </span>
                             </td>
@@ -256,7 +256,7 @@
                                 @php
                                     $badge = match($chk->risk_level) {
                                         'Aman' => 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
-                                        'Sedang' => 'bg-sky-50 dark:bg-cyan-950/40 text-sky-700 dark:text-cyan-300 border-sky-200 dark:border-cyan-800/60',
+                                        'Sedang' => 'bg-sky-50 dark:bg-blue-950/40 text-sky-700 dark:text-blue-300 border-sky-200 dark:border-blue-800/60',
                                         'Rentan' => 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60',
                                         'Kritis' => 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',
                                         default => 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -268,7 +268,7 @@
                             </td>
                             <td class="py-3 px-3 text-right">
                                 <div class="flex items-center justify-end gap-1.5">
-                                    <a href="{{ route('checklists.show', $chk) }}" class="p-1.5 text-blue-600 dark:text-cyan-400 hover:bg-blue-50 dark:hover:bg-cyan-950/60 rounded" title="Detail">
+                                    <a href="{{ route('checklists.show', $chk) }}" class="p-1.5 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded" title="Detail">
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
                                     <a href="{{ route('checklists.edit', $chk) }}" class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded" title="Edit">

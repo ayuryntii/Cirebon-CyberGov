@@ -7,7 +7,7 @@
 
     <!-- Top Action Breadcrumbs -->
     <div class="flex items-center justify-between">
-        <a href="{{ route('issues.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-cyan-400 flex items-center gap-2 transition-colors">
+        <a href="{{ route('issues.index') }}" class="text-xs font-bold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Kembali ke Daftar Temuan</span>
         </a>
@@ -35,15 +35,15 @@
     </div>
 
     <!-- Closed-Loop Workflow Stepper -->
-    <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors">
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors">
         <div class="text-xs font-mono-it font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">
-            [ ALUR KERJA TERTUTUP TTIS DISKOMINFO ]
+            ALUR KERJA PENANGANAN TEMUAN TTIS
         </div>
 
         <div class="grid grid-cols-4 gap-2 relative">
             <!-- Step 1: Penemuan -->
             <div class="flex flex-col items-center text-center">
-                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-blue-600 text-white shadow-md shadow-blue-500/30 mb-2">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-blue-600 text-white shadow-xs mb-2">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white">1. Penemuan</div>
@@ -52,7 +52,7 @@
 
             <!-- Step 2: Penugasan -->
             <div class="flex flex-col items-center text-center">
-                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ in_array($issue->status, ['Diproses', 'Selesai', 'Terverifikasi']) ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ in_array($issue->status, ['Diproses', 'Selesai', 'Terverifikasi']) ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
                     <i class="fa-solid fa-user-pen"></i>
                 </div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white">2. Penugasan</div>
@@ -61,7 +61,7 @@
 
             <!-- Step 3: Perbaikan -->
             <div class="flex flex-col items-center text-center">
-                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ in_array($issue->status, ['Selesai', 'Terverifikasi']) ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ in_array($issue->status, ['Selesai', 'Terverifikasi']) ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
                     <i class="fa-solid fa-wrench"></i>
                 </div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white">3. Perbaikan</div>
@@ -70,7 +70,7 @@
 
             <!-- Step 4: Verifikasi -->
             <div class="flex flex-col items-center text-center">
-                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ $issue->status === 'Terverifikasi' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ $issue->status === 'Terverifikasi' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500' }} mb-2">
                     <i class="fa-solid fa-stamp"></i>
                 </div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white">4. Verifikasi</div>
@@ -84,10 +84,10 @@
 
         <!-- Left Column: Details & Meta Info -->
         <div class="space-y-6 lg:col-span-1">
-            <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
                     <span class="text-xs font-mono-it font-bold text-slate-400 uppercase tracking-wider">KODE TIKET</span>
-                    <span class="text-sm font-black font-mono-it text-blue-600 dark:text-cyan-400">{{ $issue->issue_code }}</span>
+                    <span class="text-sm font-black font-mono-it text-blue-600 dark:text-blue-400">{{ $issue->issue_code }}</span>
                 </div>
 
                 <div>
@@ -124,7 +124,7 @@
 
                 <div>
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">PERANGKAT & PEGAWAI</span>
-                    <div class="text-xs font-mono-it text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div class="text-xs font-mono-it text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
                         {{ $issue->device_info ?? 'Perangkat Kantor' }}
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                 <div>
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">PENANGGUNG JAWAB PERBAIKAN</span>
                     <div class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-shield text-blue-600 dark:text-cyan-400"></i>
+                        <i class="fa-solid fa-user-shield text-blue-600 dark:text-blue-400"></i>
                         <span>{{ $issue->assigned_to ?? 'Belum Ditugaskan' }}</span>
                     </div>
                     @if($issue->department->it_pic_phone)
@@ -178,26 +178,26 @@
         <div class="space-y-6 lg:col-span-2">
 
             <!-- Issue Title & Description -->
-            <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
                 <div class="text-xs font-mono-it font-bold text-slate-400 uppercase tracking-wider">
                     [ DESKRIPSI TEMUAN AUDIT CYBER ]
                 </div>
                 <h2 class="text-lg font-black text-slate-900 dark:text-white leading-snug">
                     {{ $issue->title }}
                 </h2>
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300 leading-relaxed border border-slate-200 dark:border-slate-800">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300 leading-relaxed border border-slate-200 dark:border-slate-700">
                     {{ $issue->description }}
                 </div>
             </div>
 
             <!-- Action Section: Submit Remediation (For OPD) or Verify (For Auditor) -->
             @if($issue->status !== 'Terverifikasi')
-            <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
                     <div class="text-xs font-mono-it font-bold text-slate-400 uppercase tracking-wider">
                         [ TINDAK LANJUT PERBAIKAN ]
                     </div>
-                    <span class="text-[11px] text-blue-600 dark:text-cyan-400 font-bold">Role: {{ session('user_role_name', 'Administrator Persandian') }}</span>
+                    <span class="text-[11px] text-blue-600 dark:text-blue-400 font-bold">Role: {{ session('user_role_name', 'Administrator Persandian') }}</span>
                 </div>
 
                 <!-- Remediation Submission Form -->
@@ -235,12 +235,12 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Unggah Bukti Perbaikan (Foto / Screenshot / Laporan PDF)
                         </label>
-                        <input type="file" name="evidence_file" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-cyan-400">
+                        <input type="file" name="evidence_file" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-blue-600">
                         <span class="text-[10px] text-slate-400">Maks. 5MB (JPG, PNG, PDF, DOCX)</span>
                     </div>
 
                     <div class="flex justify-end">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-2 transition-all">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center gap-2 transition-all">
                             <i class="fa-solid fa-floppy-disk"></i>
                             <span>Kirim Laporan Perbaikan</span>
                         </button>
@@ -249,7 +249,7 @@
 
                 <!-- TTIS Auditor Verification Box -->
                 @if($issue->status === 'Selesai')
-                <div class="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="pt-6 mt-6 border-t border-slate-200 dark:border-slate-700">
                     <div class="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-3">
                         <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider">
                             <i class="fa-solid fa-stamp text-emerald-600"></i>
@@ -286,7 +286,7 @@
             @endif
 
             <!-- Remediation Logs Audit Trail Timeline -->
-            <div class="bg-white dark:bg-[#0b101c] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/80 shadow-sm transition-colors space-y-4">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm transition-colors space-y-4">
                 <div class="text-xs font-mono-it font-bold text-slate-400 uppercase tracking-wider">
                     [ RIWAYAT & CATATAN PERBAIKAN (AUDIT TRAIL) ]
                 </div>
@@ -295,10 +295,10 @@
                     @forelse($issue->remediationLogs as $log)
                     <div class="relative">
                         <!-- Bullet Icon -->
-                        <div class="absolute -left-6 top-1 w-5 h-5 rounded-full border-2 border-white dark:border-[#0b101c] {{ $log->status_after === 'Terverifikasi' ? 'bg-emerald-500' : ($log->status_after === 'Selesai' ? 'bg-blue-500' : ($log->status_after === 'Diproses' ? 'bg-amber-500' : 'bg-rose-500')) }} flex items-center justify-center text-[10px] text-white">
+                        <div class="absolute -left-6 top-1 w-5 h-5 rounded-full border-2 border-white dark:border-slate-800 {{ $log->status_after === 'Terverifikasi' ? 'bg-emerald-500' : ($log->status_after === 'Selesai' ? 'bg-blue-500' : ($log->status_after === 'Diproses' ? 'bg-amber-500' : 'bg-rose-500')) }} flex items-center justify-center text-[10px] text-white">
                         </div>
 
-                        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
                                 <span class="font-bold text-slate-900 dark:text-white">{{ $log->performed_by }}</span>
                                 <span class="text-[10px] text-slate-400 font-mono-it">{{ $log->created_at->format('d M Y, H:i') }} WIB</span>
@@ -309,14 +309,14 @@
                             </p>
 
                             @if($log->notes)
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400 italic pt-1 border-t border-slate-200/50 dark:border-slate-800">
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 italic pt-1 border-t border-slate-200/50 dark:border-slate-700">
                                 Catatan: {{ $log->notes }}
                             </div>
                             @endif
 
                             @if($log->evidence_file)
                             <div class="pt-2">
-                                <a href="{{ asset('storage/' . $log->evidence_file) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-cyan-400 transition-colors">
+                                <a href="{{ asset('storage/' . $log->evidence_file) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400 transition-colors">
                                     <i class="fa-solid fa-paperclip"></i>
                                     <span>Lihat Berkas Bukti Lampiran</span>
                                 </a>
