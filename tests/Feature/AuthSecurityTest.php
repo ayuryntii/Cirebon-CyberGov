@@ -84,4 +84,28 @@ class AuthSecurityTest extends TestCase
         $this->actingAs($opdUser)->get('/risk-map')->assertRedirect('/dashboard')->assertSessionHas('error');
         $this->actingAs($adminUser)->get('/teams')->assertStatus(200);
     }
+
+    public function test_each_role_receives_tailored_dashboard_view(): void
+    {
+        $roles = [
+            'admin' => ['email' => 'a@diskominfo.go.id', 'see' => 'Pusat Kendali Tata Kelola Keamanan Informasi Daerah', 'dont' => 'Meja Kerja Inspeksi Lapangan'],
+            'auditor' => ['email' => 'au@diskominfo.go.id', 'see' => 'Meja Kerja Inspeksi Lapangan', 'dont' => '/risk-map'],
+            'opd' => ['email' => 'o@cirebonkab.go.id', 'see' => 'Capaian 11 Parameter Keamanan Instansi Anda', 'dont' => '/checklists/create'],
+            'executive' => ['email' => 'e@cirebonkab.go.id', 'see' => 'Ringkasan Eksekutif Postur Keamanan Siber', 'dont' => '/checklists/create'],
+        ];
+
+        foreach ($roles as $role => $cfg) {
+            $u = User::create([
+                'name' => ucfirst($role) . ' Tester',
+                'email' => $cfg['email'],
+                'password' => Hash::make('S3cureP@ssw0rd!'),
+                'role' => $role,
+            ]);
+
+            $res = $this->actingAs($u)->get('/dashboard');
+            $res->assertStatus(200);
+            $res->assertSee($cfg['see']);
+            $res->assertDontSee($cfg['dont']);
+        }
+    }
 }
