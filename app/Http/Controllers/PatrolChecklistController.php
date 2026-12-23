@@ -312,8 +312,8 @@ class PatrolChecklistController extends Controller
         $tmpXlsx = $tmpDir . '/export_' . uniqid() . '.xlsx';
         file_put_contents($tmpJson, json_encode($payload, JSON_UNESCAPED_UNICODE));
 
-        // Call Python openpyxl script
-        $cmd = "python " . escapeshellarg(base_path('scripts/export_excel_multisheet.py')) . " " . escapeshellarg($tmpJson) . " " . escapeshellarg($tmpXlsx) . ($targetCode ? " " . escapeshellarg($targetCode) : "");
+        // Call Python openpyxl script with bare filenames inside storage/app/temp
+        $cmd = "python " . escapeshellarg(base_path('scripts/export_excel_multisheet.py')) . " " . escapeshellarg(basename($tmpJson)) . " " . escapeshellarg(basename($tmpXlsx)) . ($targetCode ? " " . escapeshellarg($targetCode) : "");
         exec($cmd);
 
         @unlink($tmpJson);
