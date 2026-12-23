@@ -56,7 +56,7 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $currentRole = session('user_role', auth()->user()?->role ?? 'admin');
+        $currentRole = auth()->user()?->role;
         $deptId = ($currentRole === 'opd') ? (auth()->user()?->department_id ?? 1) : null;
 
         if ($deptId) {

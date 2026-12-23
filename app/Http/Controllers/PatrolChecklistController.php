@@ -19,7 +19,7 @@ class PatrolChecklistController extends Controller
 
         $query = PatrolChecklist::with('department');
 
-        $currentRole = session('user_role', auth()->user()?->role ?? 'admin');
+        $currentRole = auth()->user()?->role;
         if ($currentRole === 'opd') {
             $departmentId = auth()->user()?->department_id ?? 1;
             $query->where('department_id', $departmentId);
@@ -336,7 +336,7 @@ class PatrolChecklistController extends Controller
         $departmentId = $request->input('department_id');
         $query = PatrolChecklist::with('department');
 
-        $currentRole = session('user_role', auth()->user()?->role ?? 'admin');
+        $currentRole = auth()->user()?->role;
         if ($currentRole === 'opd') {
             $departmentId = auth()->user()?->department_id ?? 1;
             $query->where('department_id', $departmentId);
