@@ -83,9 +83,11 @@
                         <div class="pt-3 border-t border-slate-100 dark:border-slate-700">
                             <form method="POST" action="{{ route('teams.members.store', $team) }}" class="flex items-center gap-2">
                                 @csrf
-                                <input type="text" name="name" required placeholder="Nama anggota baru..." 
+                                <label for="memberName-{{ $team->id }}" class="sr-only">Nama anggota baru</label>
+                                <input id="memberName-{{ $team->id }}" type="text" name="name" required placeholder="Nama anggota baru..." 
                                     class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-blue-600">
-                                <input type="text" name="role" placeholder="Peran (opsional)" 
+                                <label for="memberRole-{{ $team->id }}" class="sr-only">Peran anggota</label>
+                                <input id="memberRole-{{ $team->id }}" type="text" name="role" placeholder="Peran (opsional)" 
                                     class="w-32 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-blue-600">
                                 <button type="submit" class="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-semibold font-mono-it">
                                     + Tambah
@@ -130,20 +132,20 @@
         <form method="POST" action="{{ route('teams.store') }}" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Tim <span class="text-rose-500">*</span></label>
-                <input type="text" name="name" required placeholder="Contoh: TIM 3" 
+                <label for="teamCreateName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Tim <span class="text-rose-500">*</span></label>
+                <input id="teamCreateName" type="text" name="name" required placeholder="Contoh: TIM 3" 
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-600 focus:outline-none font-mono-it">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ketua Tim / PIC</label>
-                <input type="text" name="leader_name" placeholder="Contoh: Hendra, S.Kom" 
+                <label for="teamCreateLeader" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ketua Tim / PIC</label>
+                <input id="teamCreateLeader" type="text" name="leader_name" placeholder="Contoh: Hendra, S.Kom" 
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-600 focus:outline-none">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Tim</label>
-                <textarea name="description" rows="2" placeholder="Tugas atau spesialisasi tim..." 
+                <label for="teamCreateDesc" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Tim</label>
+                <textarea id="teamCreateDesc" name="description" rows="2" placeholder="Tugas atau spesialisasi tim..." 
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-600 focus:outline-none"></textarea>
             </div>
 

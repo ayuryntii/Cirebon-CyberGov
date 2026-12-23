@@ -28,10 +28,10 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <!-- Nama Dinas -->
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreateName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Nama Lengkap Dinas / OPD <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="name" value="{{ old('name') }}" required 
+                    <input id="deptCreateName" type="text" name="name" value="{{ old('name') }}" required 
                         placeholder="Contoh: Dinas Pendidikan dan Kebudayaan"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                     @error('name')
@@ -41,10 +41,10 @@
 
                 <!-- Kode / Singkatan -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreateCode" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Kode / Singkatan <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="code" value="{{ old('code') }}" required 
+                    <input id="deptCreateCode" type="text" name="code" value="{{ old('code') }}" required 
                         placeholder="Contoh: DISDIK"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all uppercase font-mono-it">
                     @error('code')
@@ -56,20 +56,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Kepala Dinas / Penanggung Jawab -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreateHead" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Kepala Dinas / PIC OPD
                     </label>
-                    <input type="text" name="head_of_department" value="{{ old('head_of_department') }}" 
+                    <input id="deptCreateHead" type="text" name="head_of_department" value="{{ old('head_of_department') }}" 
                         placeholder="Contoh: Dr. H. Ahmad Fauzi, M.Si"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                 </div>
 
                 <!-- Kontak / Telepon -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreatePhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Nomor Telepon / WhatsApp
                     </label>
-                    <input type="text" name="phone" value="{{ old('phone') }}" 
+                    <input id="deptCreatePhone" type="text" name="phone" value="{{ old('phone') }}" 
                         placeholder="Contoh: (0231) 201234 atau 08123456789"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all font-mono-it">
                 </div>
@@ -78,20 +78,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Email Dinas -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreateEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Email Resmi Dinas
                     </label>
-                    <input type="email" name="email" value="{{ old('email') }}" 
+                    <input id="deptCreateEmail" type="email" name="email" value="{{ old('email') }}" 
                         placeholder="Contoh: disdik@pemda.go.id"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all font-mono-it">
                 </div>
 
                 <!-- Alamat Kantor -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptCreateAddress" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Alamat Kantor
                     </label>
-                    <input type="text" name="address" value="{{ old('address') }}" 
+                    <input id="deptCreateAddress" type="text" name="address" value="{{ old('address') }}" 
                         placeholder="Contoh: Jl. Pemuda No. 45"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                 </div>
@@ -99,10 +99,10 @@
 
             <!-- Deskripsi / Catatan Tambahan -->
             <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                <label for="deptCreateDesc" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Keterangan / Profil Singkat
                 </label>
-                <textarea name="description" rows="3" placeholder="Informasi singkat tentang bidang kerja atau catatan patroli dinas ini..."
+                <textarea id="deptCreateDesc" name="description" rows="3" placeholder="Informasi singkat tentang bidang kerja atau catatan patroli dinas ini..."
                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">{{ old('description') }}</textarea>
             </div>
 

@@ -36,10 +36,10 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditDept" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Pilih Dinas / OPD Sasaran <span class="text-rose-500">*</span>
                         </label>
-                        <select name="department_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
+                        <select id="chkEditDept" name="department_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
                             @foreach($departments as $dept)
                                 <option value="{{ $dept->id }}" {{ old('department_id', $checklist->department_id) == $dept->id ? 'selected' : '' }}>
                                     {{ $dept->code }} - {{ $dept->name }}
@@ -50,10 +50,10 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditSched" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Jadwal Patroli Terkait
                         </label>
-                        <select name="patrol_schedule_id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
+                        <select id="chkEditSched" name="patrol_schedule_id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900/60 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 font-mono-it">
                             <option value="">-- Tanpa Jadwal Khusus --</option>
                             @foreach($schedules as $sched)
                                 <option value="{{ $sched->id }}" {{ old('patrol_schedule_id', $checklist->patrol_schedule_id) == $sched->id ? 'selected' : '' }}>
@@ -64,19 +64,19 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditEmp" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Nama Pegawai / Pemegang Perangkat <span class="text-rose-500">*</span>
                         </label>
-                        <input type="text" name="employee_name" value="{{ old('employee_name', $checklist->employee_name) }}" required 
+                        <input id="chkEditEmp" type="text" name="employee_name" value="{{ old('employee_name', $checklist->employee_name) }}" required 
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none transition-all">
                         @error('employee_name') <p class="text-rose-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditField" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Bidang / Seksi / Sub Bagian
                         </label>
-                        <input type="text" name="field_unit" value="{{ old('field_unit', $checklist->field_unit) }}" 
+                        <input id="chkEditField" type="text" name="field_unit" value="{{ old('field_unit', $checklist->field_unit) }}" 
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none transition-all">
                     </div>
                 </div>
@@ -91,10 +91,10 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditDevType" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Tipe Perangkat <span class="text-rose-500">*</span>
                         </label>
-                        <select name="device_type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
+                        <select id="chkEditDevType" name="device_type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                             <option value="PC" {{ old('device_type', $checklist->device_type) == 'PC' ? 'selected' : '' }}>PC (Desktop)</option>
                             <option value="Laptop" {{ old('device_type', $checklist->device_type) == 'Laptop' ? 'selected' : '' }}>Laptop</option>
                             <option value="Server" {{ old('device_type', $checklist->device_type) == 'Server' ? 'selected' : '' }}>Server</option>
@@ -103,20 +103,20 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditOwnership" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Status Kepemilikan <span class="text-rose-500">*</span>
                         </label>
-                        <select name="device_ownership" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
+                        <select id="chkEditOwnership" name="device_ownership" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                             <option value="Kantor" {{ old('device_ownership', $checklist->device_ownership) == 'Kantor' ? 'selected' : '' }}>Aset Kantor / Dinas</option>
                             <option value="Pribadi" {{ old('device_ownership', $checklist->device_ownership) == 'Pribadi' ? 'selected' : '' }}>Milik Pribadi (BYOD)</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="chkEditOs" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Sistem Operasi <span class="text-rose-500">*</span>
                         </label>
-                        <input type="text" name="os_name" value="{{ old('os_name', $checklist->os_name) }}" required 
+                        <input id="chkEditOs" type="text" name="os_name" value="{{ old('os_name', $checklist->os_name) }}" required 
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
                     </div>
                 </div>
@@ -242,7 +242,8 @@
                 </h4>
 
                 <div>
-                    <textarea name="notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">{{ old('notes', $checklist->notes) }}</textarea>
+                    <label for="chkEditNotes" class="sr-only">Catatan &amp; Temuan Kerentanan Khusus</label>
+                    <textarea id="chkEditNotes" name="notes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">{{ old('notes', $checklist->notes) }}</textarea>
                 </div>
             </div>
 

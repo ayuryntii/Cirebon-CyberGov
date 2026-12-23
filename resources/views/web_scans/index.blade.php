@@ -193,11 +193,13 @@
             <!-- Search Keyword -->
             <div class="relative flex-1 min-w-[220px]">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari domain, IP, atau nama dinas..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500">
+                <label for="webScanSearch" class="sr-only">Cari domain, IP, atau nama dinas</label>
+                <input id="webScanSearch" type="text" name="search" value="{{ request('search') }}" placeholder="Cari domain, IP, atau nama dinas..." class="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500">
             </div>
 
             <!-- Filter Department -->
-            <select name="department_id" class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none">
+            <label for="webScanDeptFilter" class="sr-only">Filter OPD</label>
+            <select id="webScanDeptFilter" name="department_id" class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none">
                 <option value="">-- Semua OPD --</option>
                 @foreach($departments as $dept)
                     <option value="{{ $dept->id }}" {{ request('department_id') == $dept->id ? 'selected' : '' }}>
@@ -207,7 +209,8 @@
             </select>
 
             <!-- Filter Risk Level -->
-            <select name="risk_level" class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none">
+            <label for="webScanRiskFilter" class="sr-only">Filter Tingkat Risiko</label>
+            <select id="webScanRiskFilter" name="risk_level" class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none">
                 <option value="">-- Semua Tingkat Risiko --</option>
                 <option value="Kritis" {{ request('risk_level') == 'Kritis' ? 'selected' : '' }}>Kritis (High Alerts)</option>
                 <option value="Sedang" {{ request('risk_level') == 'Sedang' ? 'selected' : '' }}>Sedang (Medium Alerts)</option>

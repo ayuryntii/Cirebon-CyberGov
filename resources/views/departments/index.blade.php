@@ -13,7 +13,8 @@
         <form method="GET" action="{{ route('departments.index') }}" class="w-full md:w-96 flex items-center gap-2">
             <div class="relative w-full">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama dinas atau PIC..." 
+                <label for="deptSearch" class="sr-only">Cari nama dinas atau PIC</label>
+                <input id="deptSearch" type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama dinas atau PIC..." 
                     class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 font-mono-it">
             </div>
             @if($search)

@@ -109,8 +109,8 @@
         <form method="POST" action="{{ route('schedules.store') }}" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Dinas / OPD Target <span class="text-rose-500">*</span></label>
-                <select name="department_id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
+                <label for="schedDeptId" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Dinas / OPD Target <span class="text-rose-500">*</span></label>
+                <select id="schedDeptId" name="department_id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
                     <option value="">-- Pilih Dinas --</option>
                     @foreach($departments as $dept)
                         <option value="{{ $dept->id }}">{{ $dept->code }} - {{ $dept->name }}</option>
@@ -119,8 +119,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tim Pelaksana TTIS <span class="text-rose-500">*</span></label>
-                <select name="team_id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
+                <label for="schedTeamId" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tim Pelaksana TTIS <span class="text-rose-500">*</span></label>
+                <select id="schedTeamId" name="team_id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none font-mono-it">
                     <option value="">-- Pilih Tim --</option>
                     @foreach($teams as $t)
                         <option value="{{ $t->id }}">{{ $t->name }} (Ketua: {{ $t->leader_name }})</option>
@@ -130,13 +130,13 @@
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tanggal / Label <span class="text-rose-500">*</span></label>
-                    <input type="text" name="date_label" required placeholder="Contoh: 25 OKTOBER" 
+                    <label for="schedDateLabel" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tanggal / Label <span class="text-rose-500">*</span></label>
+                    <input id="schedDateLabel" type="text" name="date_label" required placeholder="Contoh: 25 OKTOBER" 
                         class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none uppercase font-mono-it">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Hari <span class="text-rose-500">*</span></label>
-                    <select name="day_name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
+                    <label for="schedDayName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Hari <span class="text-rose-500">*</span></label>
+                    <select id="schedDayName" name="day_name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                         <option value="Senin">Senin</option>
                         <option value="Selasa">Selasa</option>
                         <option value="Rabu" selected>Rabu</option>
@@ -147,8 +147,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Status Pelaksanaan</label>
-                <select name="status" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
+                <label for="schedStatus" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Status Pelaksanaan</label>
+                <select id="schedStatus" name="status" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none">
                     <option value="Terjadwal">Terjadwal</option>
                     <option value="Sedang Berlangsung">Sedang Berlangsung</option>
                     <option value="Selesai">Selesai</option>
@@ -157,8 +157,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Catatan</label>
-                <textarea name="notes" rows="2" placeholder="Catatan pengawalan patroli..." 
+                <label for="schedNotes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Catatan</label>
+                <textarea id="schedNotes" name="notes" rows="2" placeholder="Catatan pengawalan patroli..." 
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:outline-none"></textarea>
             </div>
 

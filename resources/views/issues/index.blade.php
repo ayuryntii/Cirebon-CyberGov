@@ -93,13 +93,15 @@
             <!-- Search Keyword -->
             <div class="md:col-span-2 relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode tiket, judul, perangkat, atau PIC..." 
+                <label for="issueSearch" class="sr-only">Cari tiket masalah</label>
+                <input id="issueSearch" type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode tiket, judul, perangkat, atau PIC..." 
                        class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <!-- Filter Status -->
             <div>
-                <select name="status" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="issueFilterStatus" class="sr-only">Filter Status</label>
+                <select id="issueFilterStatus" name="status" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="">Semua Status</option>
                     <option value="Baru" {{ request('status') == 'Baru' ? 'selected' : '' }}>🔴 Baru (Open)</option>
                     <option value="Diproses" {{ request('status') == 'Diproses' ? 'selected' : '' }}>🟡 Diproses (In Progress)</option>
@@ -110,7 +112,8 @@
 
             <!-- Filter Severity -->
             <div>
-                <select name="severity" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <label for="issueFilterSeverity" class="sr-only">Filter Tingkat Keparahan</label>
+                <select id="issueFilterSeverity" name="severity" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="">Semua Tingkat Keparahan</option>
                     <option value="Kritis" {{ request('severity') == 'Kritis' ? 'selected' : '' }}>🚨 Kritis</option>
                     <option value="Tinggi" {{ request('severity') == 'Tinggi' ? 'selected' : '' }}>⚠️ Tinggi</option>

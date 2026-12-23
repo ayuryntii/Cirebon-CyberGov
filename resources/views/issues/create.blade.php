@@ -30,10 +30,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateDept" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Instansi yang Diperiksa <span class="text-rose-500">*</span>
                     </label>
-                    <select name="department_id" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="issueCreateDept" name="department_id" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">-- Pilih Dinas / Organisasi Perangkat Daerah --</option>
                         @foreach($departments as $dept)
                             <option value="{{ $dept->id }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>
@@ -44,10 +44,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateCat" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Kategori Kerentanan <span class="text-rose-500">*</span>
                     </label>
-                    <select name="category" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="issueCreateCat" name="category" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="Sistem Operasi">Sistem Operasi (Lisensi / Pembaruan Patch)</option>
                         <option value="Antivirus & Proteksi" selected>Antivirus & Proteksi Endpoint</option>
                         <option value="Keamanan Meja & Password">Keamanan Meja & Password (Clean Desk)</option>
@@ -57,35 +57,35 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label for="issueCreateTitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Judul Masalah / Ringkasan Temuan <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="title" required value="{{ old('title') }}" placeholder="Contoh: Endpoint Antivirus Tidak Aktif dan Port Remote Desktop Terbuka"
+                <input id="issueCreateTitle" type="text" name="title" required value="{{ old('title') }}" placeholder="Contoh: Endpoint Antivirus Tidak Aktif dan Port Remote Desktop Terbuka"
                        class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label for="issueCreateDesc" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Deskripsi Lengkap Temuan & Dampak Risiko <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="description" rows="4" required placeholder="Jelaskan detail kerentanan yang ditemukan, indikasi celah keamanan, dan potensi dampak terhadap integritas data dinas..."
+                <textarea id="issueCreateDesc" name="description" rows="4" required placeholder="Jelaskan detail kerentanan yang ditemukan, indikasi celah keamanan, dan potensi dampak terhadap integritas data dinas..."
                           class="w-full p-3 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateDev" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Informasi Perangkat / Lokasi
                     </label>
-                    <input type="text" name="device_info" value="{{ old('device_info') }}" placeholder="Contoh: PC Pelayanan - Lokasi Ruang Front Office"
+                    <input id="issueCreateDev" type="text" name="device_info" value="{{ old('device_info') }}" placeholder="Contoh: PC Pelayanan - Lokasi Ruang Front Office"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateSev" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Tingkat Keparahan <span class="text-rose-500">*</span>
                     </label>
-                    <select name="severity" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="issueCreateSev" name="severity" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="Kritis">🚨 Kritis (Respon < 48 Jam)</option>
                         <option value="Tinggi" selected>⚠️ Tinggi (Respon < 7 Hari)</option>
                         <option value="Sedang">ℹ️ Sedang (Respon < 14 Hari)</option>
@@ -94,28 +94,28 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateDue" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Tenggat Waktu Perbaikan (SLA)
                     </label>
-                    <input type="date" name="due_date" value="{{ old('due_date', date('Y-m-d', strtotime('+7 days'))) }}"
+                    <input id="issueCreateDue" type="date" name="due_date" value="{{ old('due_date', date('Y-m-d', strtotime('+7 days'))) }}"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreatePic" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Penanggung Jawab Perbaikan (PIC)
                     </label>
-                    <input type="text" name="assigned_to" value="{{ old('assigned_to') }}" placeholder="Nama PIC IT Instansi / Koordinator Pelayanan"
+                    <input id="issueCreatePic" type="text" name="assigned_to" value="{{ old('assigned_to') }}" placeholder="Nama PIC IT Instansi / Koordinator Pelayanan"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="issueCreateChk" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Tautkan ke Item Checklist (Opsional)
                     </label>
-                    <select name="patrol_checklist_id" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="issueCreateChk" name="patrol_checklist_id" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">-- Tanpa Tautan Langsung --</option>
                         @foreach($checklists as $chk)
                             <option value="{{ $chk->id }}">

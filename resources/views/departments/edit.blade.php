@@ -28,10 +28,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Nama Lengkap Dinas / OPD <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="name" value="{{ old('name', $department->name) }}" required 
+                    <input id="deptEditName" type="text" name="name" value="{{ old('name', $department->name) }}" required 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                     @error('name')
                         <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
@@ -39,10 +39,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditCode" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Kode / Singkatan <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="code" value="{{ old('code', $department->code) }}" required 
+                    <input id="deptEditCode" type="text" name="code" value="{{ old('code', $department->code) }}" required 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all uppercase font-mono-it">
                     @error('code')
                         <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
@@ -52,45 +52,45 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditHead" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Kepala Dinas / PIC OPD
                     </label>
-                    <input type="text" name="head_of_department" value="{{ old('head_of_department', $department->head_of_department) }}" 
+                    <input id="deptEditHead" type="text" name="head_of_department" value="{{ old('head_of_department', $department->head_of_department) }}" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Nomor Telepon / WhatsApp
                     </label>
-                    <input type="text" name="phone" value="{{ old('phone', $department->phone) }}" 
+                    <input id="deptEditPhone" type="text" name="phone" value="{{ old('phone', $department->phone) }}" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all font-mono-it">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Email Resmi Dinas
                     </label>
-                    <input type="email" name="email" value="{{ old('email', $department->email) }}" 
+                    <input id="deptEditEmail" type="email" name="email" value="{{ old('email', $department->email) }}" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all font-mono-it">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label for="deptEditAddress" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         Alamat Kantor
                     </label>
-                    <input type="text" name="address" value="{{ old('address', $department->address) }}" 
+                    <input id="deptEditAddress" type="text" name="address" value="{{ old('address', $department->address) }}" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                <label for="deptEditDesc" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Keterangan / Profil Singkat
                 </label>
-                <textarea name="description" rows="3"
+                <textarea id="deptEditDesc" name="description" rows="3"
                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white text-sm focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-500 focus:outline-none transition-all">{{ old('description', $department->description) }}</textarea>
             </div>
 
