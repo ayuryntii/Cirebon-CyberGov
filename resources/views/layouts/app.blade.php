@@ -46,7 +46,7 @@
     </script>
 
     <!-- Font Awesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Google Fonts Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@
 
             <!-- Active Role Indicator in Sidebar -->
             @php
-                $currentRole = session('user_role', Auth::user()?->role ?? 'admin');
+                $currentRole = Auth::user()?->role;
                 $userDept = Auth::user()?->department ?? \App\Models\Department::first();
                 $isOpd = ($currentRole === 'opd');
                 $deptId = $isOpd ? (Auth::user()?->department_id ?? 1) : null;
@@ -547,61 +547,22 @@
                     <!-- Right Controls -->
                     <div class="flex items-center gap-2 flex-shrink-0">
 
-                        <!-- Role Simulation Switcher Dropdown -->
-                        <div class="relative inline-block text-left" id="role-dropdown-container">
-                            @php
-                                $currentRole = session('user_role', 'admin');
-                                $roleLabels = [
-                                    'admin' => ['label' => 'Admin Persandian', 'short' => 'Admin', 'icon' => 'fa-user-shield'],
-                                    'auditor' => ['label' => 'Petugas Patroli', 'short' => 'Auditor', 'icon' => 'fa-clipboard-check'],
-                                    'opd' => ['label' => 'PIC IT Instansi', 'short' => 'IT OPD', 'icon' => 'fa-wrench'],
-                                    'executive' => ['label' => 'Pimpinan (Kabid/Kadis)', 'short' => 'Pimpinan', 'icon' => 'fa-chart-line']
-                                ];
-                                $activeRoleInfo = $roleLabels[$currentRole] ?? $roleLabels['admin'];
-                            @endphp
-                            <button type="button" onclick="document.getElementById('role-menu').classList.toggle('hidden')" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-700/70 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="Ganti Simulasi Peran Pengguna">
-                                <i class="fa-solid {{ $activeRoleInfo['icon'] }} text-blue-700 dark:text-blue-400"></i>
-                                <span class="hidden lg:inline text-slate-400 font-normal">Peran:</span>
-                                <span class="hidden sm:inline">{{ $activeRoleInfo['label'] }}</span>
-                                <span class="sm:hidden">{{ $activeRoleInfo['short'] }}</span>
-                                <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-0.5"></i>
-                            </button>
-
-                            <!-- Role Menu Dropdown -->
-                            <div id="role-menu" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg py-1.5 z-50 transition-colors">
-                                <div class="px-3.5 py-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-700">
-                                    Simulasi Peran Pengguna
-                                </div>
-                                <a href="{{ route('switch.role', 'admin') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors {{ $currentRole === 'admin' ? 'bg-blue-50/70 dark:bg-blue-900/30 font-semibold text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300' }}">
-                                    <i class="fa-solid fa-user-shield text-slate-400 w-4"></i>
-                                    <div>
-                                        <div class="font-semibold">Administrator Persandian</div>
-                                        <div class="text-[11px] text-slate-400">Kelola OPD, masalah, verifikasi TTIS</div>
-                                    </div>
-                                </a>
-                                <a href="{{ route('switch.role', 'auditor') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors {{ $currentRole === 'auditor' ? 'bg-blue-50/70 dark:bg-blue-900/30 font-semibold text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300' }}">
-                                    <i class="fa-solid fa-clipboard-check text-slate-400 w-4"></i>
-                                    <div>
-                                        <div class="font-semibold">Petugas Patroli TTIS</div>
-                                        <div class="text-[11px] text-slate-400">Entri checklist &amp; temuan lapangan</div>
-                                    </div>
-                                </a>
-                                <a href="{{ route('switch.role', 'opd') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors {{ $currentRole === 'opd' ? 'bg-blue-50/70 dark:bg-blue-900/30 font-semibold text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300' }}">
-                                    <i class="fa-solid fa-wrench text-slate-400 w-4"></i>
-                                    <div>
-                                        <div class="font-semibold">Penanggung Jawab IT OPD</div>
-                                        <div class="text-[11px] text-slate-400">Tindak lanjut perbaikan &amp; bukti</div>
-                                    </div>
-                                </a>
-                                <a href="{{ route('switch.role', 'executive') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors {{ $currentRole === 'executive' ? 'bg-blue-50/70 dark:bg-blue-900/30 font-semibold text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300' }}">
-                                    <i class="fa-solid fa-chart-line text-slate-400 w-4"></i>
-                                    <div>
-                                        <div class="font-semibold">Pimpinan (Kabid / Kadis)</div>
-                                        <div class="text-[11px] text-slate-400">Dasbor ringkasan eksekutif (Read-Only)</div>
-                                    </div>
-                                </a>
-                            </div>
+                        <!-- Authenticated Role Badge (Read-only) -->
+                        @php
+                            $currentRole = Auth::user()?->role;
+                            $roleLabels = [
+                                'admin' => ['label' => 'Admin Persandian', 'short' => 'Admin', 'icon' => 'fa-user-shield'],
+                                'auditor' => ['label' => 'Petugas Patroli', 'short' => 'Auditor', 'icon' => 'fa-clipboard-check'],
+                                'opd' => ['label' => 'PIC IT Instansi', 'short' => 'IT OPD', 'icon' => 'fa-wrench'],
+                                'executive' => ['label' => 'Pimpinan (Kabid/Kadis)', 'short' => 'Pimpinan', 'icon' => 'fa-chart-line']
+                            ];
+                            $activeRoleInfo = $roleLabels[$currentRole] ?? ['label' => 'Pengguna', 'short' => 'User', 'icon' => 'fa-user'];
+                        @endphp
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-700/70 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200" title="Peran Akses Terotorisasi">
+                            <i class="fa-solid {{ $activeRoleInfo['icon'] }} text-blue-700 dark:text-blue-400"></i>
+                            <span class="hidden lg:inline text-slate-400 font-normal">Peran:</span>
+                            <span class="hidden sm:inline">{{ $activeRoleInfo['label'] }}</span>
+                            <span class="sm:hidden">{{ $activeRoleInfo['short'] }}</span>
                         </div>
 
                         <!-- Notification Bell for EWS Alerts -->
@@ -761,15 +722,6 @@
                 window.dispatchEvent(new Event('themeChanged'));
             });
         }
-
-        // Close role menu when clicking outside
-        document.addEventListener('click', function(e) {
-            const container = document.getElementById('role-dropdown-container');
-            const menu = document.getElementById('role-menu');
-            if (container && menu && !container.contains(e.target)) {
-                menu.classList.add('hidden');
-            }
-        });
     </script>
 
     @stack('scripts')

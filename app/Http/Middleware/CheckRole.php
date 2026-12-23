@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
@@ -15,9 +16,13 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        $currentRole = session('user_role', auth()->user()?->role ?? 'admin');
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Silakan masuk menggunakan akun kedinasan Anda terlebih dahulu.');
+        }
 
-        if (!in_array($currentRole, $roles)) {
+        $currentRole = Auth::user()->role;
+
+        if (!in_array($currentRole, $roles, true)) {
             $roleNames = [
                 'admin' => 'Administrator Persandian Diskominfo',
                 'auditor' => 'Petugas Patroli / Auditor Teknis TTIS',
