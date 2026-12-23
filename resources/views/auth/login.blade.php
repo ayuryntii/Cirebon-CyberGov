@@ -217,6 +217,13 @@
                 icon.classList.add('fa-eye');
             }
         }
+
+        // Reload page if restored from browser back/forward cache so CSRF token is always fresh
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
     </script>
 </body>
 </html>
