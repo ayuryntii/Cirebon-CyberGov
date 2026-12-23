@@ -6,7 +6,7 @@
     <title>Laporan Resmi Rekapitulasi Patroli Cyber TTIS - Diskominfo Kabupaten Cirebon</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-diskominfo-emblem.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +65,8 @@
             </a>
 
             <div class="flex items-center gap-2 flex-1 md:flex-initial">
-                <label class="text-xs font-bold text-slate-600 whitespace-nowrap">Pilih Output OPD:</label>
-                <select onchange="window.location.href = this.value" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                <label for="printDepartmentSelect" class="text-xs font-bold text-slate-600 whitespace-nowrap">Pilih Output OPD:</label>
+                <select id="printDepartmentSelect" onchange="window.location.href = this.value" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     <option value="{{ route('checklists.print') }}" {{ empty($selectedDept) ? 'selected' : '' }}>
                         📄 Semua OPD (Cetak Multi-Halaman)
                     </option>

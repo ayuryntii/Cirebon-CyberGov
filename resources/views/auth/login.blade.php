@@ -34,7 +34,7 @@
     </script>
 
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,7 +96,7 @@
                                 <strong class="text-white">Kebijakan Keamanan:</strong> Berdasarkan <em>UU No. 14/2008 (Pasal 17)</em> dan pedoman BSSN, hasil pemindaian kerentanan web dinas (<em>OWASP ZAP</em>) dan port server (<em>Nmap</em>) tidak dipublikasikan secara terbuka.
                             </p>
                             <p class="text-[11px] text-slate-400">
-                                Silakan masuk menggunakan akun kedinasan sesuai peran operasional yang telah diotorisasi.
+                                Akses sistem hanya diberikan kepada personel terotorisasi menggunakan kredensial resmi yang terdaftar.
                             </p>
                         </div>
                     </div>
@@ -105,18 +105,18 @@
                 <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
                     <span class="flex items-center gap-1.5">
                         <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                        <span>Koneksi Terenkripsi</span>
+                        <span>Otentikasi Terproteksi</span>
                     </span>
                     <span>TTIS CSIRT &bull; 2026</span>
                 </div>
             </div>
 
-            <!-- Right Column: Login Form & Role Presets -->
-            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-5">
+            <!-- Right Column: Strict Credentials Login Form -->
+            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-5">
 
                 <div>
                     <h3 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Masuk ke Sistem</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gunakan email dan kata sandi akun kedinasan Anda.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masukkan email dan kata sandi akun kedinasan Anda.</p>
                 </div>
 
                 <!-- Alert Messages -->
@@ -140,36 +140,36 @@
                 </div>
                 @endif
 
-                <!-- Standard Credentials Form -->
-                <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
+                <!-- Strict Credentials Form (No prefill, no role hints, no quick login) -->
+                <form action="{{ route('login.post') }}" method="POST" class="space-y-4" autocomplete="on">
                     @csrf
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Email Dinas</label>
+                        <label for="emailInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Email Dinas</label>
                         <div class="relative">
                             <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="email" id="emailInput" name="email" value="{{ old('email', 'admin@diskominfo.go.id') }}" required
-                                   class="w-full pl-9 pr-3 py-2.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors">
+                            <input type="email" id="emailInput" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@cirebonkab.go.id"
+                                   class="w-full pl-9 pr-3 py-2.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kata Sandi</label>
+                        <label for="passwordInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kata Sandi</label>
                         <div class="relative">
                             <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="password" id="passwordInput" name="password" value="password" required
-                                   class="w-full pl-9 pr-10 py-2.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs focus:outline-none">
+                            <input type="password" id="passwordInput" name="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
+                                   class="w-full pl-9 pr-10 py-2.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors">
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs focus:outline-none">
                                 <i id="eyeIcon" class="fa-solid fa-eye"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between text-xs pt-0.5">
-                        <label class="flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer">
-                            <input type="checkbox" name="remember" class="rounded border-slate-300 dark:border-slate-600 text-blue-700 focus:ring-blue-600">
+                        <label for="rememberInput" class="flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer">
+                            <input id="rememberInput" type="checkbox" name="remember" class="rounded border-slate-300 dark:border-slate-600 text-blue-700 focus:ring-blue-600">
                             <span>Ingat sesi perangkat</span>
                         </label>
-                        <span class="text-[11px] text-slate-400">Default: <code class="font-mono-it text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded">password</code></span>
+                        <span class="text-[11px] text-slate-400">Otorisasi Terbatas</span>
                     </div>
 
                     <button type="submit"
@@ -179,64 +179,9 @@
                     </button>
                 </form>
 
-                <!-- Quick Role Switcher Simulation -->
-                <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                            Simulasi Cepat Peran
-                        </span>
-                        <span class="text-[11px] text-slate-400">1-Click Login</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <a href="{{ route('login.quick', 'admin') }}"
-                           class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-slate-700/60 text-left transition-colors">
-                            <div class="flex items-center justify-between mb-0.5">
-                                <span class="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
-                                    <i class="fa-solid fa-user-shield text-blue-700 dark:text-blue-400 text-[11px]"></i>
-                                    <span>Administrator</span>
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Penuh</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Persandian &amp; Master</span>
-                        </a>
-
-                        <a href="{{ route('login.quick', 'auditor') }}"
-                           class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-slate-700/60 text-left transition-colors">
-                            <div class="flex items-center justify-between mb-0.5">
-                                <span class="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
-                                    <i class="fa-solid fa-clipboard-check text-blue-700 dark:text-blue-400 text-[11px]"></i>
-                                    <span>Petugas Patroli</span>
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Audit</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Checklist &amp; Scan Web</span>
-                        </a>
-
-                        <a href="{{ route('login.quick', 'opd') }}"
-                           class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-slate-700/60 text-left transition-colors">
-                            <div class="flex items-center justify-between mb-0.5">
-                                <span class="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
-                                    <i class="fa-solid fa-wrench text-blue-700 dark:text-blue-400 text-[11px]"></i>
-                                    <span>Kontak IT OPD</span>
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">OPD</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Tindak Lanjut &amp; Bukti</span>
-                        </a>
-
-                        <a href="{{ route('login.quick', 'executive') }}"
-                           class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-slate-700/60 text-left transition-colors">
-                            <div class="flex items-center justify-between mb-0.5">
-                                <span class="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
-                                    <i class="fa-solid fa-chart-line text-blue-700 dark:text-blue-400 text-[11px]"></i>
-                                    <span>Pimpinan / Kadis</span>
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Laporan</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Heatmap &amp; Rekap</span>
-                        </a>
-                    </div>
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-slate-400"></i>
+                    <span>Hak akses peran ditentukan otomatis oleh sistem berdasarkan akun terdaftar. Hubungi Bidang Persandian Diskominfo jika membutuhkan reset akses.</span>
                 </div>
 
             </div>

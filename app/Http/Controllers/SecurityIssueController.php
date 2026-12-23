@@ -32,7 +32,7 @@ class SecurityIssueController extends Controller
         }
 
         // Filter department & role scoping
-        $currentRole = session('user_role', auth()->user()?->role ?? 'admin');
+        $currentRole = auth()->user()?->role;
         if ($currentRole === 'opd') {
             $deptId = auth()->user()?->department_id ?? 1;
             $query->where('department_id', $deptId);
@@ -121,7 +121,7 @@ class SecurityIssueController extends Controller
         $count = SecurityIssue::count() + 1;
         $validated['issue_code'] = sprintf('ISS-2026-%03d', $count);
         $validated['status'] = 'Baru';
-        $validated['reported_by'] = session('user_role_name', 'Tim Patroli TTIS Diskominfo');
+        $validated['reported_by'] = auth()->user()?->name ?? 'Tim Patroli TTIS Diskominfo';
 
         $issue = SecurityIssue::create($validated);
 

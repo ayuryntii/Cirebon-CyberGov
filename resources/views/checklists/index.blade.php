@@ -12,8 +12,8 @@
         <form method="GET" action="{{ route('checklists.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <!-- Filter Dinas -->
             <div>
-                <label class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Filter Dinas / OPD</label>
-                <select name="department_id" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
+                <label for="chkFilterDept" class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Filter Dinas / OPD</label>
+                <select id="chkFilterDept" name="department_id" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
                     <option value="">Semua Dinas</option>
                     @foreach($departments as $dept)
                         <option value="{{ $dept->id }}" {{ $departmentId == $dept->id ? 'selected' : '' }}>
@@ -25,8 +25,8 @@
 
             <!-- Filter Status Risiko -->
             <div>
-                <label class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Status Risiko</label>
-                <select name="risk_level" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
+                <label for="chkFilterRisk" class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Status Risiko</label>
+                <select id="chkFilterRisk" name="risk_level" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
                     <option value="">Semua Status</option>
                     <option value="Aman" {{ $riskLevel == 'Aman' ? 'selected' : '' }}>Aman (≥85%)</option>
                     <option value="Sedang" {{ $riskLevel == 'Sedang' ? 'selected' : '' }}>Sedang (65-84%)</option>
@@ -37,8 +37,8 @@
 
             <!-- Filter Tipe Perangkat -->
             <div>
-                <label class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tipe Perangkat</label>
-                <select name="device_type" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
+                <label for="chkFilterDevice" class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tipe Perangkat</label>
+                <select id="chkFilterDevice" name="device_type" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 font-mono-it" onchange="this.form.submit()">
                     <option value="">Semua Perangkat</option>
                     <option value="PC" {{ $deviceType == 'PC' ? 'selected' : '' }}>PC (Desktop)</option>
                     <option value="Laptop" {{ $deviceType == 'Laptop' ? 'selected' : '' }}>Laptop</option>
@@ -47,9 +47,9 @@
 
             <!-- Search Pegawai -->
             <div>
-                <label class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Cari Pegawai / OS</label>
+                <label for="chkSearch" class="block text-[11px] font-bold font-mono-it uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Cari Pegawai / OS</label>
                 <div class="relative">
-                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Nama / Bidang / OS..." 
+                    <input id="chkSearch" type="text" name="search" value="{{ $search ?? '' }}" placeholder="Nama / Bidang / OS..." 
                         class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-blue-600 bg-slate-50 dark:bg-slate-900/60 text-slate-800 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 placeholder-slate-400 font-mono-it">
                     <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-xs"></i>
                 </div>
