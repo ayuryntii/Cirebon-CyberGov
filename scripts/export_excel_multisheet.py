@@ -1,18 +1,34 @@
 import sys
 import json
 import os
+import re
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-def _resolve_safe_temp_path(raw_path, allowed_ext):
-    base_dir = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'storage', 'app', 'temp'))
+SAFE_EXPORT_FILENAME_RE = re.compile(r'^[A-Za-z0-9._-]+$')
+
+
+def _get_export_temp_dir():
+    base_dir = os.path.realpath(
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'storage', 'app', 'temp')
+    )
     os.makedirs(base_dir, exist_ok=True)
-    resolved = os.path.realpath(raw_path)
-    if os.path.commonpath([base_dir, resolved]) != base_dir:
-        raise ValueError(f"Path outside allowed export directory: {raw_path}")
-    if not resolved.lower().endswith(allowed_ext):
-        raise ValueError(f"Invalid file extension for {raw_path}")
+    return base_dir
+
+
+def _resolve_safe_temp_path(raw_path, allowed_ext):
+    base_dir = _get_export_temp_dir()
+    raw_str = str(raw_path).strip()
+    if '/' in raw_str or '\\' in raw_str or '..' in raw_str:
+        raise ValueError("Invalid path separator or traversal sequence")
+    if not raw_str or not SAFE_EXPORT_FILENAME_RE.fullmatch(raw_str):
+        raise ValueError("Invalid export filename")
+    if not raw_str.lower().endswith(allowed_ext):
+        raise ValueError("Invalid file extension")
+    resolved = os.path.realpath(os.path.join(base_dir, raw_str))
+    if not resolved.startswith(base_dir + os.sep):
+        raise ValueError("Path outside allowed export directory")
     return resolved
 
 
@@ -292,9 +308,6 @@ def create_multisheet_excel(json_path, output_xlsx_path, target_dept_code=None):
         ws.column_dimensions['R'].width = 20  # Skor Kepatuhan
         ws.column_dimensions['S'].width = 15  # Status Risiko
 
-    out_dir = os.path.dirname(safe_output_path)
-    if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
     wb.save(safe_output_path)
     print(f"Excel workbook successfully created at: {safe_output_path}")
 
