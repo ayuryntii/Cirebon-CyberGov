@@ -197,34 +197,34 @@
                     <div class="text-xs font-mono-it font-bold text-slate-400 uppercase tracking-wider">
                         [ TINDAK LANJUT PERBAIKAN ]
                     </div>
-                    <span class="text-[11px] text-blue-600 dark:text-blue-400 font-bold">Role: {{ session('user_role_name', 'Administrator Persandian') }}</span>
+                    <span class="text-[11px] text-blue-600 dark:text-blue-400 font-bold">Role: {{ auth()->user()?->role_label ?? 'Pengguna Terdaftar' }}</span>
                 </div>
 
                 <!-- Remediation Submission Form -->
                 <form action="{{ route('issues.remediation', $issue->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                     @csrf
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="remActionTaken" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Tindakan Perbaikan yang Dilakukan <span class="text-rose-500">*</span>
                         </label>
-                        <textarea name="action_taken" rows="3" required placeholder="Contoh: Telah diinstall antivirus resmi Pemda, dilakukan scanning menyeluruh, dan signature virus telah terupdate ke versi terbaru..." 
+                        <textarea id="remActionTaken" name="action_taken" rows="3" required placeholder="Contoh: Telah diinstall antivirus resmi Pemda, dilakukan scanning menyeluruh, dan signature virus telah terupdate ke versi terbaru..." 
                                   class="w-full p-3 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label for="remPerformedBy" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                 Petugas Pelaksana Perbaikan <span class="text-rose-500">*</span>
                             </label>
-                            <input type="text" name="performed_by" value="{{ $issue->assigned_to ?? 'Staf IT ' . ($issue->department->name ?? '') }}" required
+                            <input id="remPerformedBy" type="text" name="performed_by" value="{{ $issue->assigned_to ?? 'Staf IT ' . ($issue->department->name ?? '') }}" required
                                    class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label for="remStatusAfter" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                 Status Setelah Tindakan <span class="text-rose-500">*</span>
                             </label>
-                            <select name="status_after" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <select id="remStatusAfter" name="status_after" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="Diproses">🟡 Masih Diproses (In Progress)</option>
                                 <option value="Selesai" selected>🔵 Selesai Diperbaiki (Siap Verifikasi)</option>
                             </select>
@@ -232,10 +232,10 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label for="remEvidenceFile" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             Unggah Bukti Perbaikan (Foto / Screenshot / Laporan PDF)
                         </label>
-                        <input type="file" name="evidence_file" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-blue-600">
+                        <input id="remEvidenceFile" type="file" name="evidence_file" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-blue-600">
                         <span class="text-[10px] text-slate-400">Maks. 5MB (JPG, PNG, PDF, DOCX)</span>
                     </div>
 
@@ -262,16 +262,16 @@
                         <form action="{{ route('issues.verify', $issue->id) }}" method="POST" class="space-y-3">
                             @csrf
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label for="remVerifyNotes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                     Catatan Verifikasi TTIS <span class="text-rose-500">*</span>
                                 </label>
-                                <textarea name="verification_notes" rows="2" required placeholder="Contoh: Telah diuji dan diverifikasi secara langsung bahwa endpoint protection aktif dan tidak ada celah keamanan yang tersisa."
+                                <textarea id="remVerifyNotes" name="verification_notes" rows="2" required placeholder="Contoh: Telah diuji dan diverifikasi secara langsung bahwa endpoint protection aktif dan tidak ada celah keamanan yang tersisa."
                                           class="w-full p-2.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                             </div>
 
                             <div class="flex items-center justify-between">
-                                <input type="hidden" name="verified_by" value="{{ session('user_role_name', 'Auditor Persandian Diskominfo') }}">
-                                <span class="text-[11px] text-slate-400 font-mono-it">Verifikator: {{ session('user_role_name', 'Auditor Persandian Diskominfo') }}</span>
+                                <input type="hidden" name="verified_by" value="{{ auth()->user()?->name ?? 'Auditor Persandian Diskominfo' }}">
+                                <span class="text-[11px] text-slate-400 font-mono-it">Verifikator: {{ auth()->user()?->name ?? 'Auditor Persandian Diskominfo' }}</span>
 
                                 <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/25 flex items-center gap-2 transition-all">
                                     <i class="fa-solid fa-check-circle"></i>
