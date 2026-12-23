@@ -5,8 +5,22 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
+def _resolve_safe_temp_path(raw_path, allowed_ext):
+    base_dir = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'storage', 'app', 'temp'))
+    os.makedirs(base_dir, exist_ok=True)
+    resolved = os.path.realpath(raw_path)
+    if os.path.commonpath([base_dir, resolved]) != base_dir:
+        raise ValueError(f"Path outside allowed export directory: {raw_path}")
+    if not resolved.lower().endswith(allowed_ext):
+        raise ValueError(f"Invalid file extension for {raw_path}")
+    return resolved
+
+
 def create_multisheet_excel(json_path, output_xlsx_path, target_dept_code=None):
-    with open(json_path, 'r', encoding='utf-8') as f:
+    safe_json_path = _resolve_safe_temp_path(json_path, '.json')
+    safe_output_path = _resolve_safe_temp_path(output_xlsx_path, '.xlsx')
+
+    with open(safe_json_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
     wb = openpyxl.Workbook()
@@ -278,11 +292,11 @@ def create_multisheet_excel(json_path, output_xlsx_path, target_dept_code=None):
         ws.column_dimensions['R'].width = 20  # Skor Kepatuhan
         ws.column_dimensions['S'].width = 15  # Status Risiko
 
-    out_dir = os.path.dirname(output_xlsx_path)
+    out_dir = os.path.dirname(safe_output_path)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
-    wb.save(output_xlsx_path)
-    print(f"Excel workbook successfully created at: {output_xlsx_path}")
+    wb.save(safe_output_path)
+    print(f"Excel workbook successfully created at: {safe_output_path}")
 
 if __name__ == '__main__':
     if len(sys.argv) < 3:
