@@ -32,10 +32,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="scanDeptId" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Dinas / OPD yang Diperiksa <span class="text-rose-500">*</span>
                     </label>
-                    <select name="department_id" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="scanDeptId" name="department_id" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">-- Pilih Dinas / OPD --</option>
                         @foreach($departments as $dept)
                             <option value="{{ $dept->id }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>
@@ -46,42 +46,42 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="scanWebUrl" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         URL Website Dinas <span class="text-rose-500">*</span>
                     </label>
-                    <input type="url" name="web_url" required value="{{ old('web_url', 'https://') }}" placeholder="https://dinas.cirebonkab.go.id"
+                    <input id="scanWebUrl" type="url" name="web_url" required value="{{ old('web_url', 'https://') }}" placeholder="https://dinas.cirebonkab.go.id"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono-it">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="scanIpAddr" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         IP Address Server (Host)
                     </label>
-                    <input type="text" name="ip_address" value="{{ old('ip_address', '103.212.211.') }}" placeholder="103.212.211.247"
+                    <input id="scanIpAddr" type="text" name="ip_address" value="{{ old('ip_address', '103.212.211.') }}" placeholder="103.212.211.247"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono-it">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="scanHttpStatus" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Status Respon HTTP <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="http_status" required value="{{ old('http_status', '200 OK') }}" placeholder="200 OK atau 403 Forbidden"
+                    <input id="scanHttpStatus" type="text" name="http_status" required value="{{ old('http_status', '200 OK') }}" placeholder="200 OK atau 403 Forbidden"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono-it">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="scanDate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Tanggal Pemindaian <span class="text-rose-500">*</span>
                     </label>
-                    <input type="date" name="scan_date" required value="{{ old('scan_date', date('Y-m-d')) }}"
+                    <input id="scanDate" type="date" name="scan_date" required value="{{ old('scan_date', date('Y-m-d')) }}"
                            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
-                <label class="block text-xs font-bold text-slate-800 dark:text-white">
+                <label for="score_input" class="block text-xs font-bold text-slate-800 dark:text-white">
                     Skor Kepatuhan Keamanan Web (0 - 100%) <span class="text-rose-500">*</span>
                 </label>
                 <div class="flex items-center gap-4">
@@ -98,9 +98,9 @@
 
             <!-- Checkbox Checklist Temuan Cepat -->
             <div class="space-y-2 pt-2">
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     Checklist Indikator Celah Hasil OWASP ZAP &amp; Nmap:
-                </label>
+                </span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer">
                         <input type="checkbox" name="has_rdp_open" value="1" {{ old('has_rdp_open') ? 'checked' : '' }} class="rounded text-rose-600 focus:ring-0">
@@ -135,10 +135,10 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label for="scanNotes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Catatan Tambahan Auditor TTIS
                 </label>
-                <textarea name="notes" rows="2" placeholder="Catatan hasil pengujian lapangan atau port spesifik yang ditemukan..."
+                <textarea id="scanNotes" name="notes" rows="2" placeholder="Catatan hasil pengujian lapangan atau port spesifik yang ditemukan..."
                           class="w-full p-2.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('notes') }}</textarea>
             </div>
 
